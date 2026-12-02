@@ -18,6 +18,11 @@
             overflow-x: hidden;
         }
 
+        /* 允許閱讀文章與輸入框選取文字 */
+        .selectable-text {
+            user-select: text;
+        }
+
         /* 角色浮動與攻擊動畫 */
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
@@ -99,7 +104,7 @@
             <span class="text-2xl">🥷</span>
             <div>
                 <h1 class="text-base sm:text-lg font-black text-slate-800 leading-tight">Grammar Ninja</h1>
-                <p class="text-xs text-amber-600 font-bold">句子結構大冒險</p>
+                <p class="text-xs text-amber-600 font-bold">多元答案 × 離線文法判定</p>
             </div>
         </div>
 
@@ -135,17 +140,12 @@
                 <!-- 忍者 SVG -->
                 <div class="w-24 h-24 sm:w-28 sm:h-28 animate-float">
                     <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
-                        <!-- 武士刀 -->
                         <path d="M85 20 L105 90 L98 92 L78 22 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="3"/>
                         <rect x="75" y="15" width="16" height="8" rx="3" transform="rotate(-15 75 15)" fill="#78350f" stroke="#1e293b" stroke-width="3"/>
-                        <!-- 圓滾滾忍者身體 -->
                         <circle cx="55" cy="65" r="42" fill="#0f172a" stroke="#1e293b" stroke-width="4"/>
-                        <!-- 頭帶結 -->
                         <path d="M15 50 Q5 40 12 30 Q22 42 20 52 Z" fill="#ef4444" stroke="#1e293b" stroke-width="3"/>
                         <path d="M15 55 Q2 60 8 70 Q20 62 18 55 Z" fill="#ef4444" stroke="#1e293b" stroke-width="3"/>
-                        <!-- 臉部皮膚區 -->
                         <rect x="28" y="45" width="54" height="22" rx="11" fill="#fed7aa" stroke="#1e293b" stroke-width="3"/>
-                        <!-- 銳利眼神 -->
                         <circle cx="42" cy="56" r="5" fill="#1e293b"/>
                         <circle cx="68" cy="56" r="5" fill="#1e293b"/>
                         <path d="M33 49 L49 53" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
@@ -156,19 +156,13 @@
                 <!-- 樹懶魔王 SVG -->
                 <div class="w-24 h-24 sm:w-28 sm:h-28 animate-float" style="animation-delay: 1.5s;">
                     <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
-                        <!-- 圓滾滾樹懶身體 -->
                         <circle cx="60" cy="65" r="42" fill="#78350f" stroke="#1e293b" stroke-width="4"/>
-                        <!-- 臉部 -->
                         <ellipse cx="60" cy="62" rx="32" ry="26" fill="#fde68a" stroke="#1e293b" stroke-width="3"/>
-                        <!-- 黑眼圈 -->
                         <ellipse cx="45" cy="60" rx="11" ry="8" transform="rotate(-15 45 60)" fill="#451a03"/>
                         <ellipse cx="75" cy="60" rx="11" ry="8" transform="rotate(15 75 60)" fill="#451a03"/>
-                        <!-- 眼睛 -->
                         <circle cx="45" cy="60" r="3.5" fill="#ffffff"/>
                         <circle cx="75" cy="60" r="3.5" fill="#ffffff"/>
-                        <!-- 鼻子 -->
                         <ellipse cx="60" cy="68" rx="6" ry="4" fill="#1e293b"/>
-                        <!-- 邪惡微笑 -->
                         <path d="M50 76 Q60 83 70 76" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
                     </svg>
                 </div>
@@ -178,20 +172,36 @@
                 ✨ Ms. Hea 筆記 × 升中英文面試特訓 ✨
             </span>
             <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-3">
-                升中面試答題結構大挑戰！
+                升中英文面試答題大挑戰！
             </h2>
             <p class="text-slate-600 text-base sm:text-lg mb-6 leading-relaxed">
-                樹懶面試官用名校真題考驗你！記住忍者口訣：<br>
-                <span class="font-black text-rose-600 bg-rose-50 px-2 py-0.5 rounded">「記得睇 疑問詞 睇 TENSES！」</span><br>
-                用標準完整的 Sentence Structure 回答問題吧！
+                每道題目都會生成<span class="font-black text-sky-600">多種可行答案方向</span>，你可自由切換或自行造句！<br>
+                只要<span class="font-black text-rose-600 bg-rose-50 px-2 py-0.5 rounded">句子結構、語法及 Tenses 正確</span>即可過關！ <br> 
+<div class="block w-full text-left bg-amber-100 text-amber-800 font-bold px-4 py-2.5 rounded-none text-sm mb-3 border border-amber-300 leading-relaxed">
+    ✨ Ms. Hea 小提醒：<br>
+    以上面試題目及答案只供練習及參考，絕非標準答案！最重要<span class="font-black text-rose-600 bg-rose-50 px-2 py-0.5 rounded-none">肯講肯問同肯思考</span>！✨
+</div>
             </p>
 
             <!-- 關卡模式選擇 -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-left">
+                <!-- 短文閱讀理解模式 -->
+                <button onclick="openReadingDifficultyModal()" class="sm:col-span-2 group bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white p-4 rounded-2xl border-b-4 border-rose-800 active:border-b-0 active:translate-y-1 transition shadow-md flex items-center justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-2xl">📰</span>
+                            <span class="font-black text-lg sm:text-xl">短文閱讀理解模式</span>
+                            <span class="bg-white/25 text-white text-xs font-black px-2 py-0.5 rounded-full">理解題 + 多元意見題</span>
+                        </div>
+                        <div class="text-xs sm:text-sm text-rose-100">閱讀 30-50 字英式短文，支持多種立場與自由造句判定</div>
+                    </div>
+                    <span class="text-2xl font-black group-hover:translate-x-1 transition">➡️</span>
+                </button>
+
                 <button onclick="startGame('all')" class="group bg-gradient-to-br from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white p-4 rounded-2xl border-b-4 border-teal-700 active:border-b-0 active:translate-y-1 transition shadow-md">
                     <div class="text-2xl mb-1">🎓</div>
-                    <div class="font-black text-lg">升中面試全能模擬 (推薦)</div>
-                    <div class="text-xs text-emerald-100">隨機 10 題名校面試高頻問答 (Q78-126)</div>
+                    <div class="font-black text-lg">升中面試全能模擬</div>
+                    <div class="text-xs text-emerald-100">隨機 10 題高頻問答（支援自由選擇作答方向）</div>
                 </button>
                 <button onclick="startGame('personal')" class="group bg-gradient-to-br from-sky-400 to-blue-500 hover:from-sky-500 hover:to-blue-600 text-white p-4 rounded-2xl border-b-4 border-blue-700 active:border-b-0 active:translate-y-1 transition shadow-md">
                     <div class="text-2xl mb-1">👤</div>
@@ -224,11 +234,33 @@
         <!-- 2. 戰鬥遊玩畫面 (Gameplay Screen) -->
         <div id="screen-game" class="hidden w-full flex flex-col gap-4">
             
+            <!-- 短文閱讀展示區 (僅在短文閱讀理解模式顯示) -->
+            <div id="reading-passage-card" class="hidden bg-amber-50/95 backdrop-blur rounded-3xl p-4 sm:p-6 shadow-lg border-4 border-amber-500 relative">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2 pb-2 border-b-2 border-amber-200">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-amber-500 text-white text-xs font-black px-2.5 py-1 rounded-lg">📖 Reading Passage</span>
+                        <h3 id="passage-title" class="font-black text-base sm:text-lg text-slate-900">Mobile Book Van Visits Local Schools</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="passage-word-count" class="text-xs font-bold text-amber-700 bg-amber-200/70 px-2.5 py-1 rounded-full">42 words</span>
+                        <button onclick="speakPassage()" class="bg-white hover:bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-xl border-2 border-amber-300 text-xs flex items-center gap-1 transition shadow-sm" title="朗讀整篇短文">
+                            🔊 朗讀短文
+                        </button>
+                    </div>
+                </div>
+                <p id="passage-text" class="selectable-text text-base sm:text-lg font-semibold text-slate-800 leading-relaxed tracking-wide">
+                    <!-- 短文內容 -->
+                </p>
+            </div>
+
             <!-- 對戰舞台區 (Battle Arena) -->
             <div class="bg-white/90 backdrop-blur rounded-3xl p-4 sm:p-6 shadow-lg border-4 border-slate-800 relative overflow-hidden">
                 <!-- 關卡進度條 -->
-                <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
-                    <span id="stage-label" class="bg-slate-800 text-white px-3 py-1 rounded-full">STAGE 1 / 8</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-500 mb-2">
+                    <div class="flex items-center gap-2">
+                        <span id="stage-label" class="bg-slate-800 text-white px-3 py-1 rounded-full">STAGE 1 / 10</span>
+                        <span id="difficulty-badge" class="hidden bg-rose-600 text-white px-3 py-1 rounded-full">🔥 自由造句模式</span>
+                    </div>
                     <span id="category-badge" class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full border border-amber-300">Simple Present 現在式</span>
                 </div>
 
@@ -252,9 +284,9 @@
                     <!-- 魔王問題氣泡框 -->
                     <div class="flex-grow bg-slate-100 border-3 border-slate-800 rounded-2xl p-4 sm:p-5 relative shadow-inner">
                         <div class="text-xs font-black text-rose-600 uppercase tracking-wider mb-1 flex items-center gap-1">
-                            <span>🦥 樹懶面試官發問：</span>
+                            <span id="interviewer-role-label">🦥 樹懶面試官發問：</span>
                             <button onclick="speakQuestion()" class="ml-auto bg-white hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-lg border border-slate-300 text-xs flex items-center gap-1 transition" title="聆聽發音">
-                                🔊 朗讀
+                                🔊 朗讀題目
                             </button>
                         </div>
                         <p id="question-en" class="text-lg sm:text-2xl font-black text-slate-900 leading-snug">
@@ -263,10 +295,18 @@
                         <p id="question-zh" class="text-xs sm:text-sm text-slate-500 font-bold mt-1">
                             （你昨天去了哪裡？）
                         </p>
-                        <!-- 提示資訊標籤 -->
-                        <div id="clue-box" class="mt-2 pt-2 border-t border-slate-200 flex flex-wrap items-center gap-2 text-xs">
-                            <span class="font-bold text-slate-600">💡 情境線索：</span>
-                            <span id="context-clue" class="bg-sky-100 text-sky-800 font-bold px-2.5 py-0.5 rounded-md">圖書館 (the library)</span>
+                        
+                        <!-- 多元可行答案選擇器 (Student Idea Selector) -->
+                        <div id="idea-selector-box" class="mt-3 pt-2.5 border-t border-slate-200">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <span class="text-xs font-black text-slate-600">🎯 選擇你的作答立場／方向（可自由切換不同積木組合）：</span>
+                                <button onclick="cycleAnswerIdea()" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-black px-2.5 py-0.5 rounded-lg text-xs border border-indigo-300 transition flex items-center gap-1">
+                                    <span>🎲 隨機換一個答案</span>
+                                </button>
+                            </div>
+                            <div id="idea-pills" class="flex flex-wrap gap-1.5">
+                                <!-- 動態生成可行答案標籤按鈕 -->
+                            </div>
                         </div>
                     </div>
 
@@ -286,36 +326,57 @@
                 </div>
             </div>
 
-            <!-- 玩家答題區 (Sentence Builder Area) -->
+            <!-- 玩家答題區 (Sentence Builder / Free Input Area) -->
             <div class="bg-white/95 backdrop-blur rounded-3xl p-4 sm:p-6 shadow-xl border-4 border-slate-800">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-sm font-black text-slate-700 flex items-center gap-1.5">
-                        <span>✍️ 點擊下方單字積木，組裝正確的完整句子回答：</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="builder-instruction" class="text-sm font-black text-slate-700 flex items-center gap-1.5">
+                        <span>✍️ 點擊下方積木組裝，或切換至「自由造句」寫出你自己的答案：</span>
                     </span>
-                    <button onclick="clearAnswer()" class="text-xs font-bold text-rose-500 hover:text-rose-700 bg-rose-50 px-3 py-1 rounded-lg border border-rose-200 transition">
-                        🔄 全部重選
-                    </button>
+                    <div class="flex items-center gap-2">
+                        <!-- 切換作答方式：積木模式 vs 自由造句模式 -->
+                        <button id="btn-toggle-input-mode" onclick="toggleInputMode()" class="text-xs font-black text-indigo-700 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-lg border border-indigo-300 transition">
+                            ⌨️ 切換至自由輸入造句
+                        </button>
+                        <button onclick="clearAnswer()" class="text-xs font-bold text-rose-500 hover:text-rose-700 bg-rose-50 px-3 py-1 rounded-lg border border-rose-200 transition">
+                            🔄 清除
+                        </button>
+                    </div>
                 </div>
 
-                <!-- 句子組裝槽 (Answer Drop Zone) -->
-                <div id="answer-slots" class="min-h-[72px] bg-sky-50/80 border-2 border-dashed border-sky-400 rounded-2xl p-3 flex flex-wrap items-center gap-2 mb-4 transition-colors">
-                    <span id="placeholder-text" class="text-sky-400 font-bold text-sm mx-auto">點擊下方積木開始造句...</span>
+                <!-- 積木組裝區 -->
+                <div id="easy-builder-container">
+                    <!-- 句子組裝槽 (Answer Drop Zone) -->
+                    <div id="answer-slots" class="min-h-[72px] bg-sky-50/80 border-2 border-dashed border-sky-400 rounded-2xl p-3 flex flex-wrap items-center gap-2 mb-4 transition-colors">
+                        <span id="placeholder-text" class="text-sky-400 font-bold text-sm mx-auto">點擊下方積木開始造句（不同正確語序也會被智慧引擎認可！）...</span>
+                    </div>
+
+                    <!-- 單字積木池 (Word Bank) -->
+                    <div id="word-bank" class="flex flex-wrap justify-center gap-2.5 sm:gap-3 min-h-[100px] p-2">
+                        <!-- 動態生成單字按鈕 -->
+                    </div>
                 </div>
 
-                <!-- 單字積木池 (Word Bank) -->
-                <div id="word-bank" class="flex flex-wrap justify-center gap-2.5 sm:gap-3 min-h-[100px] p-2">
-                    <!-- 動態生成單字按鈕 -->
+                <!-- 自由輸入 / 語音完整句子區 -->
+                <div id="hard-input-container" class="hidden space-y-3">
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-3 text-xs text-amber-900 font-bold flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span>📐 建議句型框架：</span>
+                            <span id="hard-starter-hint" class="bg-white px-2.5 py-1 rounded-lg border border-amber-300 text-rose-600 font-black">I like ... because ...</span>
+                        </div>
+                        <span class="text-emerald-700">✨ 只要符合題意、文法及時態即算正確！</span>
+                    </div>
+                    <textarea id="hard-answer-input" rows="3" placeholder="寫出你自己的英文句子（例如改變地點、食物、原因等），記得大寫開頭與句號..." class="selectable-text w-full bg-slate-50 border-3 border-slate-300 focus:border-sky-500 focus:bg-white rounded-2xl p-4 text-base sm:text-lg font-bold text-slate-800 outline-none transition resize-none"></textarea>
                 </div>
 
                 <!-- 底部操作按鈕 -->
                 <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-slate-100">
                     <button onclick="useHint()" id="btn-hint" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold px-4 py-3 rounded-2xl border-b-4 border-amber-300 active:border-b-0 active:translate-y-1 transition text-sm sm:text-base flex items-center gap-1.5">
                         <span>💡</span>
-                        <span>文法提示</span>
+                        <span id="btn-hint-text">文法提示</span>
                     </button>
 
                     <div class="flex flex-wrap items-center gap-2.5 flex-grow sm:flex-grow-0 justify-end">
-                        <!-- 新增：按住說話攻擊按鈕 -->
+                        <!-- 按住說話攻擊按鈕 -->
                         <button id="btn-hold-speak" class="flex-grow sm:flex-grow-0 bg-rose-500 hover:bg-rose-600 text-white font-black px-5 py-3 rounded-2xl border-b-4 border-rose-700 active:border-b-0 active:translate-y-1 transition text-base shadow-md flex items-center justify-center gap-2 select-none touch-none">
                             <span id="mic-icon">🎤</span>
                             <span id="mic-text">按住說話攻擊</span>
@@ -371,9 +432,42 @@
 
     </main>
 
-    <!-- 回饋彈窗 (Feedback Modal - 取代 alert) -->
+    <!-- 短文閱讀理解難度選擇彈窗 -->
+    <div id="reading-difficulty-modal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border-4 border-slate-800 shadow-2xl text-center">
+            <div class="text-4xl mb-2">📰</div>
+            <h3 class="text-2xl font-black text-slate-900 mb-2">短文閱讀理解模式</h3>
+            <p class="text-sm text-slate-600 font-bold mb-6">
+                每關將顯示一篇 <span class="text-rose-600">30–50 字英式短文</span>，隨機生成「理解題」或「多元意見題」。請選擇你的作答方式：
+            </p>
+
+            <div class="space-y-3 text-left mb-6">
+                <button onclick="startReadingMode('easy')" class="w-full bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-500 hover:to-blue-600 text-white p-4 rounded-2xl border-b-4 border-blue-700 active:border-b-0 active:translate-y-1 transition shadow-md">
+                    <div class="flex items-center justify-between">
+                        <span class="font-black text-lg">🌟 積木組裝模式（可切換不同立場）</span>
+                        <span class="bg-white/20 text-xs font-bold px-2.5 py-1 rounded-full">適合初學結構</span>
+                    </div>
+                    <p class="text-xs text-sky-100 mt-1">可切換不同可行答案方向，點擊單字積木重組完整句子！</p>
+                </button>
+
+                <button onclick="startReadingMode('hard')" class="w-full bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white p-4 rounded-2xl border-b-4 border-rose-800 active:border-b-0 active:translate-y-1 transition shadow-md">
+                    <div class="flex items-center justify-between">
+                        <span class="font-black text-lg">🔥 自由造句模式（手寫 / 說話）</span>
+                        <span class="bg-white/20 text-xs font-bold px-2.5 py-1 rounded-full">高分挑戰</span>
+                    </div>
+                    <p class="text-xs text-rose-100 mt-1">自由寫出或說出你的想法！只要文法、語法與 Tenses 正確即可過關！</p>
+                </button>
+            </div>
+
+            <button onclick="closeReadingDifficultyModal()" class="text-slate-500 hover:text-slate-800 font-bold text-sm underline">
+                取消返回
+            </button>
+        </div>
+    </div>
+
+    <!-- 回饋彈窗 (Feedback Modal) -->
     <div id="feedback-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 flex items-center justify-center p-4">
-        <div id="feedback-card" class="bg-white rounded-3xl max-w-lg w-full p-6 border-4 border-slate-800 shadow-2xl transform transition-all">
+        <div id="feedback-card" class="bg-white rounded-3xl max-w-lg w-full p-6 border-4 border-slate-800 shadow-2xl transform transition-all max-h-[90vh] overflow-y-auto">
             <div class="flex items-center gap-3 mb-3">
                 <span id="fb-icon" class="text-4xl">🎉</span>
                 <div>
@@ -382,13 +476,17 @@
                 </div>
             </div>
 
-            <div class="bg-slate-50 rounded-2xl p-4 border-2 border-slate-200 mb-4 space-y-2">
-                <div>
-                    <span class="text-xs font-bold text-slate-400 block">✅ 標準完整回答：</span>
-                    <p id="fb-correct-ans" class="text-lg font-black text-slate-800"></p>
+            <div class="bg-slate-50 rounded-2xl p-4 border-2 border-slate-200 mb-4 space-y-2.5">
+                <div id="fb-user-box">
+                    <span class="text-xs font-bold text-sky-600 block">✍️ 你的作答句子：</span>
+                    <p id="fb-user-ans" class="text-sm sm:text-base font-black text-slate-900 leading-snug"></p>
                 </div>
                 <div class="pt-2 border-t border-slate-200">
-                    <span class="text-xs font-bold text-amber-600 block">🥷 忍者文法解析：</span>
+                    <span class="text-xs font-bold text-emerald-600 block">✅ 參考標準句型（其他可行範例）：</span>
+                    <ul id="fb-other-examples" class="text-xs sm:text-sm font-bold text-slate-700 space-y-1 mt-1 list-disc list-inside"></ul>
+                </div>
+                <div class="pt-2 border-t border-slate-200">
+                    <span class="text-xs font-bold text-amber-600 block">🥷 忍者文法與時態診斷：</span>
                     <p id="fb-explanation" class="text-sm text-slate-700 leading-relaxed font-medium"></p>
                 </div>
             </div>
@@ -399,7 +497,7 @@
         </div>
     </div>
 
-    <!-- 忍者秘笈彈窗 (Cheat Sheet Modal - 根據提供的筆記精華製作) -->
+    <!-- 忍者秘笈彈窗 (Cheat Sheet Modal) -->
     <div id="cheatsheet-modal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6">
         <div class="bg-amber-50 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col border-4 border-slate-800 shadow-2xl overflow-hidden">
             <div class="bg-amber-400 px-6 py-4 border-b-4 border-slate-800 flex items-center justify-between gap-2">
@@ -417,6 +515,19 @@
             </div>
 
             <div class="p-5 overflow-y-auto space-y-5 text-sm">
+                <div class="bg-white rounded-2xl p-4 border-2 border-emerald-300 shadow-sm">
+                    <h4 class="font-black text-base text-emerald-700 mb-2">✨ 離線智慧文法引擎：點樣先算「正確」？</h4>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        你唔需要死背單一標準答案！系統會從以下 <b>4 大文法維度</b> 自動判定你嘅句子：
+                    </p>
+                    <ul class="mt-2 space-y-1 text-xs sm:text-sm text-slate-700 list-disc list-inside">
+                        <li><b>1. 完整句子規範：</b>句首必須大寫、句末有標點符號（<code>.</code> 或 <code>!</code>），且包含完整主語與動詞。</li>
+                        <li><b>2. 疑問詞與句型框架：</b><code>Yes/No</code> 題必須以 <code>Yes,</code> 或 <code>No,</code> 開頭；<code>Why</code> 題需用 <code>It is/was because...</code> 或 <code>...because...</code>；意見題需表明立場並附帶原因連接詞。</li>
+                        <li><b>3. 時態一致 (Tenses)：</b>題目有 <code>did</code> 必須用過去式動詞（如 <code>went, came, visited, built</code>）；現在式第三人稱單數（<code>He/She/It/My mother</code>）動詞要加 <code>-s/-es</code>；<code>will / would / can / should</code> 後面動詞必須保持原形！</li>
+                        <li><b>4. 語義緊扣題目：</b>內容合理回應問題關鍵詞（支援各種合理地點、食物、科目、原因替換）。</li>
+                    </ul>
+                </div>
+
                 <!-- 秘訣 1: 四大時態 -->
                 <div class="bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-sm">
                     <h4 class="font-black text-base text-rose-600 mb-2">1️⃣ 記得睇 TENSES（四大時態變化）</h4>
@@ -431,49 +542,12 @@
                         </div>
                         <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
                             <div class="font-black text-purple-700">Present Perfect 現在完成式</div>
-                            <div class="text-xs text-slate-600 mt-1">• <b>have / has + Past Participle (p.p.)</b><br>• 例：Who has finished? ➔ Betty <b>has finished</b>...</div>
+                            <div class="text-xs text-slate-600 mt-1">• <b>have / has + Past Participle (p.p.)</b><br>• 例：Have you ever... ➔ Yes, I <b>have</b>...</div>
                         </div>
                         <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                            <div class="font-black text-amber-700">Simple Future 未來式</div>
-                            <div class="text-xs text-slate-600 mt-1">• <b>will + 動詞原形 (不變)</b><br>• 例：When will we arrive? ➔ We <b>will arrive</b>...</div>
+                            <div class="font-black text-amber-700">Simple Future / Modal 未來與情態動詞</div>
+                            <div class="text-xs text-slate-600 mt-1">• <b>will / would / can / should + 動詞原形</b><br>• 例：I <b>will bring</b>... / I <b>would choose</b>...</div>
                         </div>
-                    </div>
-                </div>
-
-                <!-- 秘訣 2: 特殊句子結構 -->
-                <div class="bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-sm">
-                    <h4 class="font-black text-base text-purple-600 mb-2">2️⃣ SPECIAL SENTENCE STRUCTURE（特殊句子結構）</h4>
-                    <div class="space-y-2 text-xs sm:text-sm">
-                        <div class="bg-purple-50 p-3 rounded-xl border border-purple-200">
-                            <span class="font-black text-purple-800">💡 Explaining 解釋 (Why 問題)：</span>
-                            <p class="mt-1">• <b>A sentence：</b><span class="bg-yellow-200 px-1.5 py-0.5 rounded font-bold text-slate-900">It is / was because</span> + 原因</p>
-                            <p class="text-xs text-rose-600 font-bold ml-3 mt-0.5">*** 如果用 A sentence 黃色部分要跟 tenses</p>
-                            <p class="mt-1.5">• <b>B sentence：</b><span class="bg-purple-200 px-1.5 py-0.5 rounded font-bold text-slate-900">They always late</span> because ....（照抄問題部分）</p>
-                            <p class="text-xs text-purple-700 font-bold ml-3 mt-0.5">*** 如果用 B sentence 紫色部分要全抄</p>
-                        </div>
-                        <div class="bg-sky-50 p-3 rounded-xl border border-sky-200">
-                            <span class="font-black text-sky-800">💡 Yes / No Question 是非題：</span>
-                            <p class="mt-1">• 必須先答 <b>Yes, / No,</b> + 代名詞 + 助動詞 (is/are/have/has/did/will)！</p>
-                            <p class="mt-1">• 例：Have Amy ever visited Thailand? ➔ <b>Yes, she has ever visited Thailand.</b></p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 秘訣 3: 疑問詞對照 -->
-                <div class="bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-sm">
-                    <h4 class="font-black text-base text-emerald-600 mb-2">3️⃣ 疑問詞 QUESTION WORDS 速查</h4>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-                        <div class="p-2 bg-slate-50 rounded-lg"><b>Who</b>：問人物 (Person)</div>
-                        <div class="p-2 bg-slate-50 rounded-lg"><b>Where</b>：問地方 (Place)</div>
-                        <div class="p-2 bg-slate-50 rounded-lg"><b>When</b>：問時間 (Time/Date)</div>
-                        <div class="p-2 bg-slate-50 rounded-lg"><b>Why</b>：問原因 (Reason)</div>
-                        <div class="p-2 bg-slate-50 rounded-lg"><b>What</b>：問物件/事件</div>
-                        <div class="p-2 bg-slate-50 rounded-lg"><b>Which</b>：問選擇 (Choice)</div>
-                        <div class="p-2 bg-slate-50 rounded-lg"><b>How</b>：問方法/感受</div>
-                        <div class="p-2 bg-slate-50 rounded-lg"><b>How much</b>：問價錢/不可數</div>
-                        <div class="p-2 bg-slate-50 rounded-lg"><b>How many</b>：問數量 (可數)</div>
-                        <div class="p-2 bg-slate-50 rounded-lg"><b>How often</b>：問頻率 (once a week)</div>
-                        <div class="p-2 bg-slate-50 rounded-lg"><b>How far</b>：問距離 (two kilometres)</div>
                     </div>
                 </div>
             </div>
@@ -486,7 +560,313 @@
 
     <script>
         // ==========================================
-        // 1. 題庫設計 (完整改編自升中面試題目 Q78 - Q126，緊扣 Sentence Structure & Tenses)
+        // 1A. 短文閱讀理解題庫 (支援多種可行答案選項與文法規則標籤)
+        // ==========================================
+        const READING_PASSAGES = [
+            {
+                id: 'R1',
+                title: 'Mobile Book Van Visits Local Schools',
+                passage: 'A local charity has launched a colourful Mobile Book Van that visits primary schools twice a month. It carries over five hundred storybooks and science magazines for pupils to borrow free of charge. Storytelling workshops are also held next to the van during recess.',
+                questions: [
+                    {
+                        type: 'Comprehension',
+                        typeLabel: '🔍 理解題 (Comprehension)',
+                        category: '理解題 • Simple Present 現在式',
+                        questionEn: 'What types of books does the Mobile Book Van carry for pupils to borrow?',
+                        questionZh: '流動圖書車載有什麼種類的書籍供學生借閱？',
+                        tenseRule: 'present_3rd',
+                        structureRule: 'comprehension',
+                        starterHint: 'According to the passage, the Mobile Book Van carries...',
+                        requiredKeywords: ['storybooks', 'science magazines', 'magazines'],
+                        options: [
+                            {
+                                label: '選項 A：完整列舉兩類書籍',
+                                words: ['According', 'to', 'the', 'passage,', 'the', 'Mobile', 'Book', 'Van', 'carries', 'storybooks', 'and', 'science', 'magazines.'],
+                                distractors: ['carry', 'carried', 'newspaper']
+                            },
+                            {
+                                label: '選項 B：用代名詞 It 開頭作答',
+                                words: ['It', 'carries', 'over', 'five', 'hundred', 'storybooks', 'and', 'science', 'magazines', 'for', 'pupils.'],
+                                distractors: ['carry', 'carrying', 'they']
+                            },
+                            {
+                                label: '選項 C：簡潔直述句型',
+                                words: ['The', 'Mobile', 'Book', 'Van', 'carries', 'storybooks', 'and', 'science', 'magazines.'],
+                                distractors: ['carry', 'is', 'carried']
+                            }
+                        ],
+                        explanation: '理解題可用「According to the passage,...」或直接用主語「It / The Mobile Book Van」開頭。主語為單數，現在式動詞 carry 必須變 y 為 i 加 es 變成 "carries"！'
+                    },
+                    {
+                        type: 'Opinion',
+                        typeLabel: '💭 意見題 (Opinion)',
+                        category: '意見題 • 立場 + 原因 (Prefer + Because)',
+                        questionEn: 'Do you prefer reading printed books or e-books? Give one reason.',
+                        questionZh: '你較喜歡閱讀實體書還是電子書？請說出一個原因。',
+                        tenseRule: 'present',
+                        structureRule: 'opinion',
+                        starterHint: 'Personally, I prefer reading printed books / e-books because...',
+                        requiredKeywords: ['book', 'books', 'e-book', 'e-books', 'read', 'reading'],
+                        options: [
+                            {
+                                label: '立場 A：喜歡實體書（保護眼睛）',
+                                words: ['Personally,', 'I', 'prefer', 'reading', 'printed', 'books', 'because', 'they', 'are', 'better', 'for', 'my', 'eyes.'],
+                                distractors: ['prefers', 'is', 'read']
+                            },
+                            {
+                                label: '立場 B：喜歡電子書（方便攜帶）',
+                                words: ['Personally,', 'I', 'prefer', 'reading', 'e-books', 'because', 'they', 'are', 'light', 'and', 'convenient', 'to', 'carry.'],
+                                distractors: ['prefers', 'is', 'carried']
+                            },
+                            {
+                                label: '立場 C：喜歡實體書（容易專注）',
+                                words: ['I', 'prefer', 'printed', 'books', 'because', 'I', 'can', 'focus', 'better', 'without', 'screen', 'distractions.'],
+                                distractors: ['prefers', 'focuses', 'focused']
+                            }
+                        ],
+                        explanation: '意見題可自由選擇喜歡「實體書 (printed books)」或「電子書 (e-books)」！只要用 "I prefer... because..." 表達立場與原因，且複數名詞配 "they are" 即完全正確。'
+                    }
+                ]
+            },
+            {
+                id: 'R2',
+                title: 'Green Rooftop Garden at Sunny Primary',
+                passage: 'Sunny Primary School built a rooftop garden last autumn to promote green living. Pupils water the plants every morning and grow fresh vegetables like tomatoes and lettuce. Through this meaningful project, children have learnt how to protect nature and work as a team.',
+                questions: [
+                    {
+                        type: 'Comprehension',
+                        typeLabel: '🔍 理解題 (Comprehension)',
+                        category: '理解題 • Simple Past 過去式',
+                        questionEn: 'When did Sunny Primary School build the rooftop garden?',
+                        questionZh: '陽光小學在什麼時候建造了天台花園？',
+                        tenseRule: 'past',
+                        structureRule: 'comprehension',
+                        starterHint: 'According to the passage, Sunny Primary School built...',
+                        requiredKeywords: ['last autumn', 'autumn'],
+                        options: [
+                            {
+                                label: '選項 A：引用文章開頭',
+                                words: ['According', 'to', 'the', 'passage,', 'Sunny', 'Primary', 'School', 'built', 'the', 'rooftop', 'garden', 'last', 'autumn.'],
+                                distractors: ['build', 'builds', 'building']
+                            },
+                            {
+                                label: '選項 B：用代名詞 It 開頭',
+                                words: ['It', 'built', 'the', 'rooftop', 'garden', 'last', 'autumn', 'to', 'promote', 'green', 'living.'],
+                                distractors: ['build', 'builds', 'last year']
+                            }
+                        ],
+                        explanation: 'When 問時間，問題用過去式助動詞 "did"，回答時動詞 build 必須轉為過去式 "built"，並寫出正確時間 "last autumn"。'
+                    },
+                    {
+                        type: 'Opinion',
+                        typeLabel: '💭 意見題 (Opinion)',
+                        category: '意見題 • 觀點 + 原因 (Yes / No + Because)',
+                        questionEn: 'Do you think having a school garden is a good idea? Why?',
+                        questionZh: '你認為設立校園花園是個好主意嗎？為什麼？',
+                        tenseRule: 'present',
+                        structureRule: 'yesno_opinion',
+                        starterHint: 'Yes, I think it is a good idea because... / No, I do not think...',
+                        requiredKeywords: ['garden', 'idea', 'plants', 'nature', 'green', 'pupils', 'students', 'time'],
+                        options: [
+                            {
+                                label: '立場 A：贊成（學習保護大自然）',
+                                words: ['Yes,', 'I', 'think', 'it', 'is', 'a', 'good', 'idea', 'because', 'pupils', 'can', 'learn', 'to', 'protect', 'nature.'],
+                                distractors: ['No,', 'thinks', 'learnt']
+                            },
+                            {
+                                label: '立場 B：贊成（令校園更綠色美麗）',
+                                words: ['Yes,', 'I', 'agree', 'because', 'a', 'rooftop', 'garden', 'makes', 'the', 'school', 'greener', 'and', 'more', 'beautiful.'],
+                                distractors: ['No,', 'make', 'made']
+                            },
+                            {
+                                label: '立場 C：保留（需要很多時間打理）',
+                                words: ['No,', 'I', 'do', 'not', 'think', 'so', 'because', 'pupils', 'are', 'very', 'busy', 'with', 'their', 'homework.'],
+                                distractors: ['Yes,', 'is', 'thinks']
+                            }
+                        ],
+                        explanation: '意見題贊成或反對都可以！只要先以 "Yes," 或 "No," 表達立場，再用 "because" 連接合理原因，並確保時態與主謂一致即可！'
+                    }
+                ]
+            },
+            {
+                id: 'R3',
+                title: 'Smart Recycling Bins in Hong Kong',
+                passage: 'The government has placed smart recycling bins in many shopping centres across Hong Kong. When citizens recycle plastic bottles or aluminium cans, they earn electronic points on a mobile app. These points can be exchanged for daily necessities such as rice and noodles.',
+                questions: [
+                    {
+                        type: 'Comprehension',
+                        typeLabel: '🔍 理解題 (Comprehension)',
+                        category: '理解題 • Simple Present 現在式',
+                        questionEn: 'What do citizens earn when they recycle plastic bottles?',
+                        questionZh: '市民回收膠樽時會獲得什麼？',
+                        tenseRule: 'present',
+                        structureRule: 'comprehension',
+                        starterHint: 'According to the passage, citizens earn...',
+                        requiredKeywords: ['electronic points', 'points'],
+                        options: [
+                            {
+                                label: '選項 A：完整時間子句作答',
+                                words: ['According', 'to', 'the', 'passage,', 'citizens', 'earn', 'electronic', 'points', 'when', 'they', 'recycle', 'plastic', 'bottles.'],
+                                distractors: ['earns', 'earned', 'money']
+                            },
+                            {
+                                label: '選項 B：補充手機應用程式細節',
+                                words: ['Citizens', 'earn', 'electronic', 'points', 'on', 'a', 'mobile', 'app.'],
+                                distractors: ['earns', 'earned', 'Citizen']
+                            }
+                        ],
+                        explanation: '主語 "citizens" 是複數，現在式動詞 "earn" 保持原形，準確寫出獲得 "electronic points"。'
+                    },
+                    {
+                        type: 'Opinion',
+                        typeLabel: '💭 意見題 (Opinion)',
+                        category: '意見題 • 建議方法 (I think + can)',
+                        questionEn: 'How can students help protect the environment at school?',
+                        questionZh: '學生在學校可以怎樣幫助保護環境？',
+                        tenseRule: 'modal_can',
+                        structureRule: 'method',
+                        starterHint: 'I think students can protect the environment by...',
+                        requiredKeywords: ['environment', 'protect', 'recycle', 'paper', 'water', 'lights', 'bottles', 'waste'],
+                        options: [
+                            {
+                                label: '方法 A：自備水樽減少塑膠',
+                                words: ['I', 'think', 'students', 'can', 'protect', 'the', 'environment', 'by', 'bringing', 'their', 'own', 'water', 'bottles.'],
+                                distractors: ['protects', 'bring', 'brought']
+                            },
+                            {
+                                label: '方法 B：善用回收箱與雙面用紙',
+                                words: ['Students', 'can', 'help', 'protect', 'the', 'environment', 'by', 'recycling', 'waste', 'paper', 'and', 'plastic', 'bottles.'],
+                                distractors: ['helps', 'recycle', 'recycled']
+                            },
+                            {
+                                label: '方法 C：離開課室時關燈',
+                                words: ['We', 'can', 'save', 'energy', 'by', 'turning', 'off', 'the', 'lights', 'when', 'we', 'leave', 'the', 'classroom.'],
+                                distractors: ['saves', 'turn', 'turned']
+                            }
+                        ],
+                        explanation: '回答方法題可用 "can + 原形動詞 + by + V-ing"，無論你建議自備水樽、回收廢紙或關燈省電，只要文法正確全部給分！'
+                    }
+                ]
+            },
+            {
+                id: 'R4',
+                title: 'Morning Exercise Challenge for Pupils',
+                passage: 'To help pupils stay healthy, St. Mary Primary School organised a twenty-minute morning exercise challenge this term. Every Tuesday and Thursday, teachers and students jog together in the playground before lessons start. Most pupils say they feel more energetic in class.',
+                questions: [
+                    {
+                        type: 'Comprehension',
+                        typeLabel: '🔍 理解題 (Comprehension)',
+                        category: '理解題 • How often 問頻率',
+                        questionEn: 'How often do teachers and students jog together in the playground?',
+                        questionZh: '老師和學生多久在操場一起慢跑一次？',
+                        tenseRule: 'present',
+                        structureRule: 'comprehension',
+                        starterHint: 'According to the passage, teachers and students jog together...',
+                        requiredKeywords: ['tuesday', 'thursday', 'twice a week'],
+                        options: [
+                            {
+                                label: '選項 A：列明星期二和星期四',
+                                words: ['According', 'to', 'the', 'passage,', 'they', 'jog', 'together', 'every', 'Tuesday', 'and', 'Thursday.'],
+                                distractors: ['jogs', 'jogged', 'every day']
+                            },
+                            {
+                                label: '選項 B：用 twice a week 表達頻率',
+                                words: ['Teachers', 'and', 'students', 'jog', 'together', 'in', 'the', 'playground', 'twice', 'a', 'week.'],
+                                distractors: ['jogs', 'jogged', 'once a week']
+                            }
+                        ],
+                        explanation: '無論寫 "every Tuesday and Thursday" 還是 "twice a week"（每週兩次），都是正確的頻率表達！主語複數，動詞 "jog" 用原形。'
+                    },
+                    {
+                        type: 'Opinion',
+                        typeLabel: '💭 意見題 (Opinion)',
+                        category: '意見題 • 觀點 + 原因 (Simple Present)',
+                        questionEn: 'Why is doing regular exercise important for primary students?',
+                        questionZh: '為什麼做定期運動對小學生很重要？',
+                        tenseRule: 'present',
+                        structureRule: 'why_opinion',
+                        starterHint: 'It is important because... / Doing regular exercise is important because...',
+                        requiredKeywords: ['healthy', 'energetic', 'strong', 'fit', 'focus', 'exercise', 'stress'],
+                        options: [
+                            {
+                                label: '原因 A：保持健康與充滿活力',
+                                words: ['I', 'think', 'doing', 'regular', 'exercise', 'is', 'important', 'because', 'it', 'keeps', 'us', 'healthy', 'and', 'energetic.'],
+                                distractors: ['are', 'keep', 'kept']
+                            },
+                            {
+                                label: '原因 B：增強體魄與減壓',
+                                words: ['It', 'is', 'important', 'because', 'regular', 'exercise', 'makes', 'us', 'strong', 'and', 'reduces', 'study', 'stress.'],
+                                distractors: ['It was', 'make', 'reduce']
+                            }
+                        ],
+                        explanation: 'Why 問題記得用 "It is important because..." 或 "I think... is important because..."，單數主語 "it / exercise" 後面動詞記得加 s（keeps / makes）！'
+                    }
+                ]
+            },
+            {
+                id: 'R5',
+                title: 'AI English Tutor Robot in Classroom',
+                passage: 'A secondary school in Kowloon has introduced an AI robot to help students practise spoken English. During lunchtime, pupils can chat with the robot about hobbies and daily news. Many shy students said the robot helped them build confidence without feeling nervous.',
+                questions: [
+                    {
+                        type: 'Comprehension',
+                        typeLabel: '🔍 理解題 (Comprehension)',
+                        category: '理解題 • When 問時間 (Modal: can)',
+                        questionEn: 'When can pupils chat with the AI robot at school?',
+                        questionZh: '學生在學校什麼時候可以與人工智能機械人聊天？',
+                        tenseRule: 'modal_can',
+                        structureRule: 'comprehension',
+                        starterHint: 'According to the passage, pupils can chat with the robot...',
+                        requiredKeywords: ['lunchtime', 'lunch'],
+                        options: [
+                            {
+                                label: '選項 A：引用文章完整作答',
+                                words: ['According', 'to', 'the', 'passage,', 'pupils', 'can', 'chat', 'with', 'the', 'robot', 'during', 'lunchtime.'],
+                                distractors: ['chats', 'chatted', 'after school']
+                            },
+                            {
+                                label: '選項 B：直接陳述句型',
+                                words: ['Pupils', 'can', 'chat', 'with', 'the', 'AI', 'robot', 'during', 'lunchtime.'],
+                                distractors: ['chats', 'chatted', 'at night']
+                            }
+                        ],
+                        explanation: '情態動詞 "can" 後面動詞 chat 保持原形，時間寫 "during lunchtime"。'
+                    },
+                    {
+                        type: 'Opinion',
+                        typeLabel: '💭 意見題 (Opinion)',
+                        category: '意見題 • 假設與喜好 (Would like to)',
+                        questionEn: 'Would you like to practise English with an AI robot? Why?',
+                        questionZh: '你想和人工智能機械人練習英文嗎？為什麼？',
+                        tenseRule: 'would_like',
+                        structureRule: 'yesno_opinion',
+                        starterHint: 'Yes, I would like to... because... / No, I would not like to... because...',
+                        requiredKeywords: ['english', 'robot', 'ai', 'practise', 'practice', 'confidence', 'teachers', 'classmates', 'patient'],
+                        options: [
+                            {
+                                label: '立場 A：想（機械人很有耐性、不會緊張）',
+                                words: ['Yes,', 'I', 'would', 'like', 'to', 'practise', 'English', 'with', 'it', 'because', 'it', 'is', 'very', 'patient.'],
+                                distractors: ['No,', 'will', 'practising']
+                            },
+                            {
+                                label: '立場 B：想（可以建立講英文的自信）',
+                                words: ['Yes,', 'I', 'would', 'like', 'to', 'chat', 'with', 'an', 'AI', 'robot', 'because', 'it', 'helps', 'me', 'build', 'confidence.'],
+                                distractors: ['No,', 'help', 'helped']
+                            },
+                            {
+                                label: '立場 C：不想（更喜歡和真人老師同學溝通）',
+                                words: ['No,', 'I', 'would', 'not', 'like', 'to', 'because', 'I', 'prefer', 'talking', 'with', 'real', 'teachers', 'and', 'classmates.'],
+                                distractors: ['Yes,', 'prefers', 'talked']
+                            }
+                        ],
+                        explanation: '問題用 "Would you like to..."，回答時贊成用 "Yes, I would like to..."，反對用 "No, I would not like to..."，再用 "because" 說明原因即可！'
+                    }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 1B. 升中面試問答題庫 (每題內建多個可行答案與規則，無需 API 即可自由選擇)
         // ==========================================
         const QUESTION_BANK = [
             // --- Part 1: 個人背景與日常喜好 (personal) ---
@@ -496,10 +876,28 @@
                 category: 'Q78 • Simple Present 現在式',
                 questionEn: 'What is the meaning of your English name?',
                 questionZh: '你的英文名字有什麼意義？',
-                clue: '我的英文名字叫 Leo，意思是「獅子」(Leo / means a lion)',
-                answerWords: ['My', 'English', 'name', 'is', 'Leo', 'and', 'it', 'means', 'a', 'lion.'],
-                distractors: ['Your', 'mean', 'meant'],
-                explanation: '回答名字意義用 Simple Present (現在式)："your" 轉 "My"，單數主語 "it" 後面的動詞 mean 要加 s 變成 "means"！'
+                tenseRule: 'present',
+                structureRule: 'statement',
+                starterHint: 'My English name is ... and it means ...',
+                requiredKeywords: ['name', 'is', 'means', 'stands for'],
+                options: [
+                    {
+                        label: '範例 A：Leo（象徵獅子與勇敢）',
+                        words: ['My', 'English', 'name', 'is', 'Leo', 'and', 'it', 'means', 'a', 'lion.'],
+                        distractors: ['Your', 'mean', 'meant']
+                    },
+                    {
+                        label: '範例 B：Grace（象徵優雅與善良）',
+                        words: ['My', 'English', 'name', 'is', 'Grace', 'and', 'it', 'means', 'kindness', 'and', 'elegance.'],
+                        distractors: ['Your', 'mean', 'was']
+                    },
+                    {
+                        label: '範例 C：Lucas（象徵光明）',
+                        words: ['My', 'English', 'name', 'is', 'Lucas', 'which', 'means', 'bringing', 'light.'],
+                        distractors: ['Your', 'mean', 'bring']
+                    }
+                ],
+                explanation: '回答名字意義用 Simple Present (現在式)："your" 轉 "My"，單數主語 "it / name" 後面動詞用 "is" 和 "means"！'
             },
             {
                 id: 79,
@@ -507,10 +905,23 @@
                 category: 'Q79 • 自我介紹 Simple Present',
                 questionEn: 'Would you introduce yourself?',
                 questionZh: '你可以自我介紹一下嗎？',
-                clue: '我叫陳大文，今年十二歲 (Chan Tai Man / twelve years old)',
-                answerWords: ['My', 'name', 'is', 'Chan', 'Tai', 'Man', 'and', 'I', 'am', 'twelve', 'years', 'old.'],
-                distractors: ['are', 'year', 'was'],
-                explanation: '面試必考自我介紹！基本句型：My name is + 姓名 + and I am + 年齡 + years old（超過一歲記得加 s）。'
+                tenseRule: 'present',
+                structureRule: 'statement',
+                starterHint: 'My name is ... and I am ... years old.',
+                requiredKeywords: ['name', 'am', 'years old', 'study', 'primary'],
+                options: [
+                    {
+                        label: '範例 A：姓名 + 年齡',
+                        words: ['My', 'name', 'is', 'Chan', 'Tai', 'Man', 'and', 'I', 'am', 'twelve', 'years', 'old.'],
+                        distractors: ['are', 'year', 'was']
+                    },
+                    {
+                        label: '範例 B：姓名 + 年齡 + 興趣',
+                        words: ['I', 'am', 'Chloe', 'Wong', 'and', 'I', 'enjoy', 'reading', 'storybooks', 'in', 'my', 'free', 'time.'],
+                        distractors: ['enjoys', 'enjoyed', 'read']
+                    }
+                ],
+                explanation: '自我介紹用 Simple Present：可用 "My name is... and I am twelve years old." 或介紹自己的興趣（enjoy + V-ing）。'
             },
             {
                 id: 80,
@@ -518,21 +929,28 @@
                 category: 'Q80 • Who 問人物 (Simple Present)',
                 questionEn: 'Who is the most important person in your life?',
                 questionZh: '誰是你生命中最重要的人？',
-                clue: '我的媽媽 (My mother)',
-                answerWords: ['My', 'mother', 'is', 'the', 'most', 'important', 'person', 'in', 'my', 'life.'],
-                distractors: ['Your', 'are', 'was'],
-                explanation: 'Who 問人物。用「人物 + is + 照抄問題後半部分」作答，記得把 "your life" 轉換成 "my life"！'
-            },
-            {
-                id: 81,
-                mode: 'personal',
-                category: 'Q81 • Who 問人物 (Simple Present)',
-                questionEn: 'Who is your favourite family member?',
-                questionZh: '誰是你最喜愛的家庭成員？',
-                clue: '我的爸爸 (My father)',
-                answerWords: ['My', 'father', 'is', 'my', 'favourite', 'family', 'member.'],
-                distractors: ['Your', 'are', 'members'],
-                explanation: 'Who 問人物，單數家庭成員配動詞 "is"，兩個 "your" 都要轉成 "my"！'
+                tenseRule: 'present',
+                structureRule: 'statement',
+                starterHint: 'My mother / father / grandmother is the most important person in my life.',
+                requiredKeywords: ['important', 'person', 'life', 'mother', 'father', 'parents', 'grandmother', 'grandfather', 'teacher'],
+                options: [
+                    {
+                        label: '範例 A：我的媽媽 (My mother)',
+                        words: ['My', 'mother', 'is', 'the', 'most', 'important', 'person', 'in', 'my', 'life.'],
+                        distractors: ['Your', 'are', 'was']
+                    },
+                    {
+                        label: '範例 B：我的爸爸 (My father)',
+                        words: ['My', 'father', 'is', 'the', 'most', 'important', 'person', 'in', 'my', 'life.'],
+                        distractors: ['Your', 'are', 'were']
+                    },
+                    {
+                        label: '範例 C：我的祖母 (My grandmother)',
+                        words: ['My', 'grandmother', 'is', 'the', 'most', 'important', 'person', 'in', 'my', 'life.'],
+                        distractors: ['Your', 'are', 'was']
+                    }
+                ],
+                explanation: 'Who 問人物，無論答媽媽、爸爸還是祖父母，單數主語都要配 "is"，並將 "your life" 轉成 "my life"！'
             },
             {
                 id: 84,
@@ -540,10 +958,28 @@
                 category: 'Q84 • Where 問地方 (Simple Present)',
                 questionEn: 'Where do you live?',
                 questionZh: '你住在哪裡？',
-                clue: '九龍塘 (Kowloon Tong)',
-                answerWords: ['I', 'live', 'in', 'Kowloon', 'Tong.'],
-                distractors: ['lives', 'lived', 'at'],
-                explanation: 'Where 問地方。問題用 "do" (現在式)，主語 "I" 後面的動詞 live 保持原形，地區名稱前用介詞 "in"！'
+                tenseRule: 'present',
+                structureRule: 'statement',
+                starterHint: 'I live in Kowloon Tong / Sha Tin / Hong Kong Island.',
+                requiredKeywords: ['live', 'in'],
+                options: [
+                    {
+                        label: '地區 A：九龍塘 (Kowloon Tong)',
+                        words: ['I', 'live', 'in', 'Kowloon', 'Tong.'],
+                        distractors: ['lives', 'lived', 'at']
+                    },
+                    {
+                        label: '地區 B：沙田 (Sha Tin)',
+                        words: ['I', 'live', 'in', 'Sha', 'Tin', 'with', 'my', 'family.'],
+                        distractors: ['lives', 'lived', 'on']
+                    },
+                    {
+                        label: '地區 C：港島區 (Hong Kong Island)',
+                        words: ['I', 'live', 'on', 'Hong', 'Kong', 'Island.'],
+                        distractors: ['lives', 'lived', 'living']
+                    }
+                ],
+                explanation: 'Where 問地方。問題用 "do" (現在式)，主語 "I" 後面的動詞 live 保持原形，地區名稱前用介詞 "in"（島嶼用 "on"）！'
             },
             {
                 id: 85,
@@ -551,10 +987,28 @@
                 category: 'Q85 • Yes/No Question (Simple Present)',
                 questionEn: 'Do you do any sports?',
                 questionZh: '你有做任何運動嗎？',
-                clue: '是的，我每個週末都打籃球 (Yes / play basketball every weekend)',
-                answerWords: ['Yes,', 'I', 'play', 'basketball', 'every', 'weekend.'],
-                distractors: ['No,', 'plays', 'played'],
-                explanation: 'Yes/No 是非題！先答 "Yes,"，因為有 "every weekend"（習慣），所以用 Simple Present 動詞原形 "play"！'
+                tenseRule: 'present',
+                structureRule: 'yesno',
+                starterHint: 'Yes, I play basketball... / No, I do not do any sports because...',
+                requiredKeywords: ['basketball', 'swimming', 'badminton', 'football', 'running', 'sports', 'exercise'],
+                options: [
+                    {
+                        label: '回答 A：有，每個週末打籃球',
+                        words: ['Yes,', 'I', 'play', 'basketball', 'every', 'weekend.'],
+                        distractors: ['No,', 'plays', 'played']
+                    },
+                    {
+                        label: '回答 B：有，我喜歡游泳和跑步',
+                        words: ['Yes,', 'I', 'go', 'swimming', 'and', 'running', 'every', 'week.'],
+                        distractors: ['No,', 'goes', 'went']
+                    },
+                    {
+                        label: '回答 C：沒有，因為我較喜歡閱讀',
+                        words: ['No,', 'I', 'do', 'not', 'do', 'any', 'sports', 'because', 'I', 'prefer', 'reading.'],
+                        distractors: ['Yes,', 'does', 'did']
+                    }
+                ],
+                explanation: 'Yes/No 是非題！你可以答 "Yes," 或 "No,"，習慣性運動用 Simple Present（如 I play / I go），球類運動前不加 the！'
             },
             {
                 id: 86,
@@ -562,10 +1016,28 @@
                 category: 'Q86 • Which 問選擇 (Simple Present)',
                 questionEn: 'Which season do you like?',
                 questionZh: '你喜歡哪個季節？',
-                clue: '秋天 (autumn)',
-                answerWords: ['I', 'like', 'autumn', 'best.'],
-                distractors: ['likes', 'liked', 'liking'],
-                explanation: 'Which 問選擇。問題有 "do"，主語 "I" 配現在式動詞原形 "like"，句尾可加上 "best" 表示最喜歡！'
+                tenseRule: 'present',
+                structureRule: 'statement',
+                starterHint: 'I like autumn / spring / summer / winter best because...',
+                requiredKeywords: ['spring', 'summer', 'autumn', 'fall', 'winter', 'season'],
+                options: [
+                    {
+                        label: '季節 A：秋天（天氣涼爽）',
+                        words: ['I', 'like', 'autumn', 'best', 'because', 'the', 'weather', 'is', 'cool', 'and', 'dry.'],
+                        distractors: ['likes', 'liked', 'are']
+                    },
+                    {
+                        label: '季節 B：冬天（可以過聖誕和新年）',
+                        words: ['I', 'like', 'winter', 'best', 'because', 'I', 'can', 'celebrate', 'Christmas', 'with', 'my', 'family.'],
+                        distractors: ['likes', 'celebrates', 'celebrated']
+                    },
+                    {
+                        label: '季節 C：夏天（可以去沙灘游泳）',
+                        words: ['I', 'like', 'summer', 'best', 'because', 'I', 'can', 'go', 'swimming', 'at', 'the', 'beach.'],
+                        distractors: ['likes', 'goes', 'went']
+                    }
+                ],
+                explanation: '春夏秋冬任你選！主語 "I" 配現在式原形動詞 "like"，加上 "because" 解釋原因更完整。'
             },
             {
                 id: 87,
@@ -573,54 +1045,28 @@
                 category: 'Q87 • What 問事物 (Simple Present)',
                 questionEn: 'What food do you like?',
                 questionZh: '你喜歡什麼食物？',
-                clue: '壽司和拉麵 (sushi and ramen)',
-                answerWords: ['I', 'like', 'sushi', 'and', 'ramen.'],
-                distractors: ['likes', 'liked', 'is'],
-                explanation: 'What 問事物。現在式 "do you like" 回答時直接用 "I like + 食物名稱"。'
-            },
-            {
-                id: 89,
-                mode: 'personal',
-                category: 'Q89 • Simple Future 未來式 (What will)',
-                questionEn: 'What will you do when you are alone at home?',
-                questionZh: '當你獨自在家時，你會做什麼？',
-                clue: '看故事書 (read storybooks)',
-                answerWords: ['I', 'will', 'read', 'storybooks', 'when', 'I', 'am', 'alone', 'at', 'home.'],
-                distractors: ['reads', 'reading', 'is'],
-                explanation: '見到 "will" 代表未來式，後面動詞 read 保持原形！從句中 "you are" 轉成 "I am"。'
-            },
-            {
-                id: 90,
-                mode: 'personal',
-                category: 'Q90 • Simple Present 習慣 (What do)',
-                questionEn: 'What do you usually do when you are at home?',
-                questionZh: '你在家時通常會做什麼？',
-                clue: '做功課和聽音樂 (do my homework and listen to music)',
-                answerWords: ['I', 'usually', 'do', 'my', 'homework', 'and', 'listen', 'to', 'music.'],
-                distractors: ['does', 'did', 'listens'],
-                explanation: '見到 "usually"（通常）代表現在式習慣，動詞 do 和 listen 都用原形！'
-            },
-            {
-                id: 91,
-                mode: 'personal',
-                category: 'Q91 • What 問興趣 (Simple Present)',
-                questionEn: 'What is your interest?',
-                questionZh: '你的興趣是什麼？',
-                clue: '彈鋼琴 (playing the piano)',
-                answerWords: ['My', 'interest', 'is', 'playing', 'the', 'piano.'],
-                distractors: ['Your', 'are', 'play'],
-                explanation: 'your 轉成 My，興趣作為表語時，動詞 play 要加上 -ing 變成動名詞 "playing the piano"！'
-            },
-            {
-                id: 93,
-                mode: 'personal',
-                category: 'Q93 • 介紹朋友 (Simple Present)',
-                questionEn: 'Introduce your best friend.',
-                questionZh: '介紹你最好的朋友。',
-                clue: '她叫 Amy，既友善又樂於助人 (Amy / kind and helpful)',
-                answerWords: ['My', 'best', 'friend', 'is', 'Amy', 'and', 'she', 'is', 'kind', 'and', 'helpful.'],
-                distractors: ['Your', 'are', 'he'],
-                explanation: '單數朋友用 "My best friend is..."，介紹性格特徵時用 "she is + 形容詞"。'
+                tenseRule: 'present',
+                structureRule: 'statement',
+                starterHint: 'I like sushi / dim sum / pasta because...',
+                requiredKeywords: ['like', 'love', 'favourite', 'food', 'sushi', 'dim sum', 'noodles', 'pizza', 'pasta', 'fruit', 'chicken'],
+                options: [
+                    {
+                        label: '食物 A：壽司和拉麵',
+                        words: ['I', 'like', 'sushi', 'and', 'ramen', 'because', 'they', 'are', 'delicious.'],
+                        distractors: ['likes', 'liked', 'is']
+                    },
+                    {
+                        label: '食物 B：點心（如蝦餃燒賣）',
+                        words: ['I', 'like', 'dim', 'sum', 'because', 'it', 'is', 'very', 'tasty.'],
+                        distractors: ['likes', 'are', 'were']
+                    },
+                    {
+                        label: '食物 C：意大利麵和沙律',
+                        words: ['I', 'like', 'pasta', 'and', 'salad', 'because', 'they', 'are', 'healthy.'],
+                        distractors: ['likes', 'is', 'was']
+                    }
+                ],
+                explanation: '喜歡任何食物都可以！注意單數或不可數食物（如 dim sum）配 "it is"，複數食物配 "they are"。'
             },
             {
                 id: 94,
@@ -628,43 +1074,28 @@
                 category: 'Q94 • Yes/No Question (Have)',
                 questionEn: 'Do you have a pet?',
                 questionZh: '你有養寵物嗎？',
-                clue: '沒有，因為我家太小了 (No / my flat is too small)',
-                answerWords: ['No,', 'I', 'do', 'not', 'have', 'a', 'pet', 'because', 'my', 'flat', 'is', 'too', 'small.'],
-                distractors: ['Yes,', 'has', 'had'],
-                explanation: '否定回答先寫 "No,"，助動詞 "do not" 後面動詞 have 保持原形，並用 "because" 補充原因令面試表現更佳！'
-            },
-            {
-                id: 95,
-                mode: 'personal',
-                category: 'Q95 • Simple Present 習慣 (Before)',
-                questionEn: 'What do you usually do before you sleep?',
-                questionZh: '你睡覺前通常會做什麼？',
-                clue: '刷牙和整理書包 (brush my teeth and pack my school bag)',
-                answerWords: ['I', 'usually', 'brush', 'my', 'teeth', 'and', 'pack', 'my', 'school', 'bag.'],
-                distractors: ['brushes', 'brushed', 'packs'],
-                explanation: '睡前日常習慣用 Simple Present，主語 "I" 配原形動詞 "brush" 和 "pack"。'
-            },
-            {
-                id: 96,
-                mode: 'personal',
-                category: 'Q96 • What 問節目 (Simple Present)',
-                questionEn: 'What is your favourite TV programme?',
-                questionZh: '你最喜歡的電視節目是什麼？',
-                clue: '新聞報導 (the news report)',
-                answerWords: ['My', 'favourite', 'TV', 'programme', 'is', 'the', 'news', 'report.'],
-                distractors: ['Your', 'are', 'were'],
-                explanation: '把問題的 "your favourite TV programme" 轉成 "My favourite TV programme is..." 即可！'
-            },
-            {
-                id: 99,
-                mode: 'personal',
-                category: 'Q99 • Yes/No Question (Simple Present)',
-                questionEn: 'Do you sleep early at night?',
-                questionZh: '你晚上早睡嗎？',
-                clue: '是的，我通常十點睡覺 (Yes / usually go to bed at ten o\'clock)',
-                answerWords: ['Yes,', 'I', 'usually', 'go', 'to', 'bed', 'at', 'ten', 'o\'clock.'],
-                distractors: ['No,', 'goes', 'went'],
-                explanation: 'Yes/No 問題先答 "Yes,"，時間點十點前用介詞 "at"，現在式動詞 go 保持原形。'
+                tenseRule: 'present',
+                structureRule: 'yesno',
+                starterHint: 'Yes, I have a cute dog / cat... OR No, I do not have a pet because...',
+                requiredKeywords: ['pet', 'dog', 'cat', 'hamster', 'turtle', 'fish', 'rabbit', 'bird'],
+                options: [
+                    {
+                        label: '回答 A：沒有（家中地方太小）',
+                        words: ['No,', 'I', 'do', 'not', 'have', 'a', 'pet', 'because', 'my', 'flat', 'is', 'too', 'small.'],
+                        distractors: ['Yes,', 'has', 'had']
+                    },
+                    {
+                        label: '回答 B：有（養了一隻可愛的小狗）',
+                        words: ['Yes,', 'I', 'have', 'a', 'cute', 'dog', 'and', 'it', 'is', 'very', 'friendly.'],
+                        distractors: ['No,', 'has', 'are']
+                    },
+                    {
+                        label: '回答 C：有（養了一隻倉鼠）',
+                        words: ['Yes,', 'I', 'have', 'a', 'hamster', 'at', 'home.'],
+                        distractors: ['No,', 'has', 'had']
+                    }
+                ],
+                explanation: '肯定答 "Yes, I have..."，否定答 "No, I do not have..."（助動詞 do not 後面動詞 have 保持原形）。'
             },
             {
                 id: 100,
@@ -672,100 +1103,54 @@
                 category: 'Q100 • Yes/No Question (Like + V-ing)',
                 questionEn: 'Do you like playing computer games?',
                 questionZh: '你喜歡玩電腦遊戲嗎？',
-                clue: '不喜歡，因為這對眼睛有害 (No / it is bad for my eyes)',
-                answerWords: ['No,', 'I', 'do', 'not', 'like', 'playing', 'computer', 'games', 'because', 'it', 'is', 'bad', 'for', 'my', 'eyes.'],
-                distractors: ['Yes,', 'likes', 'play'],
-                explanation: '否定回答用 "No, I do not like..."，like 後面保留動名詞 "playing"，加上 "because" 解釋原因！'
-            },
-            {
-                id: 104,
-                mode: 'personal',
-                category: 'Q104 • Yes/No Question (Clubs / Teams)',
-                questionEn: 'Do you belong to any clubs or teams?',
-                questionZh: '你有參加任何學會或校隊嗎？',
-                clue: '是的，我是童軍團成員 (Yes / a member of the Boy Scouts)',
-                answerWords: ['Yes,', 'I', 'am', 'a', 'member', 'of', 'the', 'Boy', 'Scouts.'],
-                distractors: ['No,', 'is', 'are'],
-                explanation: '先答 "Yes,"，介紹身分時用 "I am a member of..."！'
-            },
-            {
-                id: 106,
-                mode: 'personal',
-                category: 'Q106 • What 問書籍/電影 (Simple Present)',
-                questionEn: 'What is your favourite book or movie?',
-                questionZh: '你最喜歡的書或電影是什麼？',
-                clue: '《哈利波特》(Harry Potter)',
-                answerWords: ['My', 'favourite', 'book', 'is', 'Harry', 'Potter.'],
-                distractors: ['Your', 'are', 'books'],
-                explanation: '二選一回答（book 或 movie），單數主語用 "My favourite book is..."！'
-            },
-            {
-                id: 114,
-                mode: 'personal',
-                category: 'Q114 • Who 問偶像 (Simple Present)',
-                questionEn: 'Who is your idol?',
-                questionZh: '誰是你的偶像？',
-                clue: '張家朗 (Cheung Ka Long)',
-                answerWords: ['My', 'idol', 'is', 'Cheung', 'Ka', 'Long.'],
-                distractors: ['Your', 'are', 'was'],
-                explanation: 'Who 問人物，回答句型：My idol is + 人名。'
-            },
-            {
-                id: 115,
-                mode: 'personal',
-                category: 'Q115 • Who 問運動員 (Simple Present)',
-                questionEn: 'Who is your favourite athlete?',
-                questionZh: '誰是你最喜愛的運動員？',
-                clue: '何詩蓓 (Siobhan Haughey)',
-                answerWords: ['My', 'favourite', 'athlete', 'is', 'Siobhan', 'Haughey.'],
-                distractors: ['Your', 'are', 'athletes'],
-                explanation: '照抄問題結構：My favourite athlete is + 運動員名字。'
+                tenseRule: 'present',
+                structureRule: 'yesno',
+                starterHint: 'Yes, I like playing... because... / No, I do not like playing... because...',
+                requiredKeywords: ['computer games', 'games', 'eyes', 'relax', 'study', 'homework', 'fun'],
+                options: [
+                    {
+                        label: '回答 A：不喜歡（對眼睛有害）',
+                        words: ['No,', 'I', 'do', 'not', 'like', 'playing', 'computer', 'games', 'because', 'it', 'is', 'bad', 'for', 'my', 'eyes.'],
+                        distractors: ['Yes,', 'likes', 'play']
+                    },
+                    {
+                        label: '回答 B：喜歡（週末可以放鬆心情）',
+                        words: ['Yes,', 'I', 'like', 'playing', 'computer', 'games', 'at', 'weekends', 'because', 'it', 'helps', 'me', 'relax.'],
+                        distractors: ['No,', 'likes', 'help']
+                    }
+                ],
+                explanation: '回答 "Yes," 或 "No," 皆可！重點是 "like" 後面動詞要加 -ing（playing），再用 "because" 解釋原因。'
             },
 
             // --- Part 2: 校園生活與選校志向 (school) ---
             {
-                id: 82,
-                mode: 'school',
-                category: 'Q82 • How 問感受/情況 (Simple Present)',
-                questionEn: 'How is your school life?',
-                questionZh: '你的校園生活怎樣？',
-                clue: '既充實又愉快 (busy and enjoyable)',
-                answerWords: ['My', 'school', 'life', 'is', 'busy', 'and', 'enjoyable.'],
-                distractors: ['Your', 'are', 'were'],
-                explanation: 'How 問情況/感受。單數主語 "My school life" 配動詞 "is"，後面加上形容詞描述！'
-            },
-            {
-                id: 83,
-                mode: 'school',
-                category: 'Q83 • Yes/No Question (Like + V-ing)',
-                questionEn: 'Do you like having online lessons?',
-                questionZh: '你喜歡上網課嗎？',
-                clue: '不喜歡，因為我不能和同學交談 (No / cannot talk to my classmates)',
-                answerWords: ['No,', 'I', 'do', 'not', 'like', 'having', 'online', 'lessons', 'because', 'I', 'cannot', 'talk', 'to', 'my', 'classmates.'],
-                distractors: ['Yes,', 'likes', 'have'],
-                explanation: '先答 "No, I do not like having..."，情態動詞 "cannot" 後面動詞 talk 保持原形！'
-            },
-            {
                 id: 88,
                 mode: 'school',
-                category: 'Q88 • Why 特殊句型 (A sentence)',
+                category: 'Q88 • Why 特殊句型 (A/B sentence)',
                 questionEn: 'Why do you want to study in this school?',
                 questionZh: '你為什麼想在這間學校讀書？',
-                clue: '因為貴校有優良的學術表現 (your school has good academic results)',
-                answerWords: ['It', 'is', 'because', 'your', 'school', 'has', 'good', 'academic', 'results.'],
-                distractors: ['It was', 'have', 'had'],
-                explanation: '⚠️ 筆記重點！問題用現在式 "do"，所以用 A sentence 時必須寫 "It is because..."！單數名詞 school 配動詞 "has"。'
-            },
-            {
-                id: 92,
-                mode: 'school',
-                category: 'Q92 • Who + Why 雙重問題',
-                questionEn: 'Who is your favourite teacher and why?',
-                questionZh: '誰是你最喜愛的老師？為什麼？',
-                clue: '陳老師，因為她很有耐性 (Miss Chan / she is very patient)',
-                answerWords: ['My', 'favourite', 'teacher', 'is', 'Miss', 'Chan', 'because', 'she', 'is', 'very', 'patient.'],
-                distractors: ['Your', 'are', 'was'],
-                explanation: '面試常見「Who + Why」兩問連答！前半句答人物 "My favourite teacher is Miss Chan"，中間用連接詞 "because" 接原因！'
+                tenseRule: 'present',
+                structureRule: 'why',
+                starterHint: 'It is because your school has... / I want to study in this school because...',
+                requiredKeywords: ['school', 'because', 'teachers', 'activities', 'academic', 'results', 'environment', 'students'],
+                options: [
+                    {
+                        label: '原因 A（A句型）：學術表現優良',
+                        words: ['It', 'is', 'because', 'your', 'school', 'has', 'good', 'academic', 'results.'],
+                        distractors: ['It was', 'have', 'had']
+                    },
+                    {
+                        label: '原因 B（A句型）：課外活動豐富',
+                        words: ['It', 'is', 'because', 'your', 'school', 'offers', 'many', 'interesting', 'extra-curricular', 'activities.'],
+                        distractors: ['It was', 'offer', 'offered']
+                    },
+                    {
+                        label: '原因 C（B句型）：老師充滿愛心',
+                        words: ['I', 'want', 'to', 'study', 'in', 'this', 'school', 'because', 'the', 'teachers', 'are', 'very', 'caring.'],
+                        distractors: ['wants', 'wanted', 'is']
+                    }
+                ],
+                explanation: '問題用現在式 "do"，可用 A sentence「It is because...」或 B sentence「I want to study in this school because...」，單數 school 配動詞 "has / offers"！'
             },
             {
                 id: 102,
@@ -773,21 +1158,28 @@
                 category: 'Q102 • What 問理想職業 (Simple Present)',
                 questionEn: 'What do you want to be when you grow up?',
                 questionZh: '你長大後想成為什麼？',
-                clue: '一名醫生去幫助病人 (a doctor to help sick people)',
-                answerWords: ['I', 'want', 'to', 'be', 'a', 'doctor', 'to', 'help', 'sick', 'people.'],
-                distractors: ['wants', 'wanted', 'am'],
-                explanation: '固定句型：I want to be a/an + 職業名稱 + to + 原形動詞（表達目的）！'
-            },
-            {
-                id: 103,
-                mode: 'school',
-                category: 'Q103 • 觀點表達 (Modal Verb: should)',
-                questionEn: 'What traits do you think a good teacher should have?',
-                questionZh: '你認為一位好老師應該具備什麼特質？',
-                clue: '一位好老師應該有耐性和愛心 (patient and caring)',
-                answerWords: ['I', 'think', 'a', 'good', 'teacher', 'should', 'be', 'patient', 'and', 'caring.'],
-                distractors: ['thinks', 'is', 'was'],
-                explanation: '情態動詞 "should" 後面必須接原形動詞！因為 patient 和 caring 是形容詞，所以要用原形 be 動詞 "should be"！'
+                tenseRule: 'present',
+                structureRule: 'statement',
+                starterHint: 'I want to be a doctor / teacher / scientist / engineer to...',
+                requiredKeywords: ['want to be', 'doctor', 'teacher', 'scientist', 'engineer', 'pilot', 'artist', 'lawyer', 'nurse', 'writer'],
+                options: [
+                    {
+                        label: '職業 A：醫生（幫助病人）',
+                        words: ['I', 'want', 'to', 'be', 'a', 'doctor', 'to', 'help', 'sick', 'people.'],
+                        distractors: ['wants', 'wanted', 'am']
+                    },
+                    {
+                        label: '職業 B：老師（作育英才）',
+                        words: ['I', 'want', 'to', 'be', 'a', 'teacher', 'because', 'I', 'enjoy', 'teaching', 'children.'],
+                        distractors: ['wants', 'enjoys', 'teach']
+                    },
+                    {
+                        label: '職業 C：科學家（發明新科技）',
+                        words: ['I', 'want', 'to', 'be', 'a', 'scientist', 'to', 'invent', 'useful', 'technology.'],
+                        distractors: ['wants', 'invents', 'invented']
+                    }
+                ],
+                explanation: '任何正當職業都可以！核心句型：I want to be a/an + 職業名稱 + to + 原形動詞（或 because + 原因）。'
             },
             {
                 id: 105,
@@ -795,32 +1187,28 @@
                 category: 'Q105 • How 問交通 + Simple Past 過去式',
                 questionEn: 'How did you come to our school this morning?',
                 questionZh: '你今天早上是怎樣來到我們學校的？',
-                clue: '乘搭港鐵 (by MTR)',
-                answerWords: ['I', 'came', 'to', 'your', 'school', 'by', 'MTR', 'this', 'morning.'],
-                distractors: ['come', 'comes', 'our'],
-                explanation: '⚠️ 陷阱題！問題出現 "did"（過去式），所以動詞 come 必須轉成過去式 "came"！面試官說 "our school"，你要轉成 "your school"！'
-            },
-            {
-                id: 109,
-                mode: 'school',
-                category: 'Q109 • Yes/No Question 雙重問題',
-                questionEn: 'Do you think watching YouTube is good for study?',
-                questionZh: '你認為看 YouTube 對學習有幫助嗎？',
-                clue: '是的，我們可以從中學到很多知識 (Yes / learn a lot of knowledge from it)',
-                answerWords: ['Yes,', 'I', 'think', 'it', 'is', 'good', 'for', 'study', 'because', 'we', 'can', 'learn', 'a', 'lot', 'from', 'it.'],
-                distractors: ['No,', 'thinks', 'learned'],
-                explanation: '表達意見的 Yes/No 問題：Yes, I think it is good for study because + 原因（can 後面動詞 learn 用原形）。'
-            },
-            {
-                id: 110,
-                mode: 'school',
-                category: 'Q110 • Which 問科目 (Simple Present)',
-                questionEn: 'Which subject do you find difficult?',
-                questionZh: '你覺得哪一科比較困難？',
-                clue: '數學 (Mathematics)',
-                answerWords: ['I', 'find', 'Mathematics', 'difficult.'],
-                distractors: ['finds', 'found', 'is'],
-                explanation: '照抄問題動詞結構：I find + 科目 + difficult（現在式主語 I 配原形動詞 find）。'
+                tenseRule: 'past',
+                structureRule: 'statement',
+                starterHint: 'I came to your school by MTR / bus / taxi / car / on foot this morning.',
+                requiredKeywords: ['came', 'mtr', 'bus', 'taxi', 'car', 'foot', 'ferry', 'tram', 'minibus'],
+                options: [
+                    {
+                        label: '交通 A：乘搭港鐵 (by MTR)',
+                        words: ['I', 'came', 'to', 'your', 'school', 'by', 'MTR', 'this', 'morning.'],
+                        distractors: ['come', 'comes', 'our']
+                    },
+                    {
+                        label: '交通 B：乘搭巴士 (by bus)',
+                        words: ['I', 'came', 'to', 'your', 'school', 'by', 'bus', 'with', 'my', 'mother.'],
+                        distractors: ['come', 'comes', 'our']
+                    },
+                    {
+                        label: '交通 C：步行前來 (on foot)',
+                        words: ['I', 'came', 'to', 'your', 'school', 'on', 'foot', 'because', 'I', 'live', 'nearby.'],
+                        distractors: ['come', 'by foot', 'lived']
+                    }
+                ],
+                explanation: '⚠️ 陷阱題！問題出現 "did"（過去式），所以動詞 come 必須轉成過去式 "came"！交通工具用 "by + 交通工具"，步行則是 "on foot"！'
             },
             {
                 id: 111,
@@ -828,65 +1216,28 @@
                 category: 'Q111 • What + Why 雙重問題',
                 questionEn: 'What is your favourite subject and why?',
                 questionZh: '你最喜愛的科目是什麼？為什麼？',
-                clue: '英文科，因為它很有趣 (English / it is very interesting)',
-                answerWords: ['My', 'favourite', 'subject', 'is', 'English', 'because', 'it', 'is', 'very', 'interesting.'],
-                distractors: ['Your', 'are', 'interested'],
-                explanation: '形容事物（英文科）有趣要用 "-ing" 形容詞 "interesting"，中間用 "because" 連接原因！'
-            },
-            {
-                id: 112,
-                mode: 'school',
-                category: 'Q112 • Simple Future 未來式 (If 條件句)',
-                questionEn: 'What will you do if you have a problem?',
-                questionZh: '如果你遇到困難，你會怎麼做？',
-                clue: '向父母和老師尋求幫助 (ask my parents and teachers for help)',
-                answerWords: ['I', 'will', 'ask', 'my', 'parents', 'and', 'teachers', 'for', 'help.'],
-                distractors: ['asks', 'asked', 'your'],
-                explanation: '問題用 "What will you do..."，回答時用 "I will + 原形動詞 ask"，"ask sb for help" 是向某人求助的固定配搭！'
-            },
-            {
-                id: 113,
-                mode: 'school',
-                category: 'Q113 • How 問方法 (Simple Present)',
-                questionEn: 'How do you balance the time between playing and studying?',
-                questionZh: '你如何平衡玩樂和學習的時間？',
-                clue: '每天制定時間表 (make a timetable every day)',
-                answerWords: ['I', 'make', 'a', 'timetable', 'every', 'day', 'to', 'balance', 'my', 'time.'],
-                distractors: ['makes', 'made', 'your'],
-                explanation: 'How 問方法。主語 "I" 配現在式動詞原形 "make"，後面用 "to balance my time" 表達目的！'
-            },
-            {
-                id: 119,
-                mode: 'school',
-                category: 'Q119 • How 問方法 (V-ing 作主語)',
-                questionEn: 'How can you improve your English?',
-                questionZh: '你怎樣可以提升你的英文水平？',
-                clue: '每天閱讀英文書 (reading English books every day)',
-                answerWords: ['I', 'can', 'improve', 'my', 'English', 'by', 'reading', 'English', 'books', 'every', 'day.'],
-                distractors: ['improves', 'read', 'your'],
-                explanation: '用 "by + V-ing"（透過做某事）來回答 How 問題非常加分！can 後面動詞 improve 保持原形。'
-            },
-            {
-                id: 120,
-                mode: 'school',
-                category: 'Q120 • Yes/No + Which 雙重問題',
-                questionEn: 'Do you read the newspaper every day? Which newspaper do you read?',
-                questionZh: '你每天看報紙嗎？你看哪一份報紙？',
-                clue: '是的，我看《南華早報》(Yes / the South China Morning Post)',
-                answerWords: ['Yes,', 'I', 'read', 'the', 'South', 'China', 'Morning', 'Post', 'every', 'day.'],
-                distractors: ['No,', 'reads', 'reading'],
-                explanation: '把兩條問題合併成一句完整回答：Yes, I read + 報紙名稱 + every day！'
-            },
-            {
-                id: 123,
-                mode: 'school',
-                category: 'Q123 • 選擇題 (Prefer / Like)',
-                questionEn: 'Do you like working in a group or working by yourself?',
-                questionZh: '你喜歡小組合作還是獨自工作？',
-                clue: '小組合作，因為可以互相學習 (working in a group / we can learn from each other)',
-                answerWords: ['I', 'like', 'working', 'in', 'a', 'group', 'because', 'we', 'can', 'learn', 'from', 'each', 'other.'],
-                distractors: ['likes', 'work', 'learned'],
-                explanation: '選擇題直接表明立場 "I like working in a group"，再加上 "because + 原因" 令答案更充實！'
+                tenseRule: 'present',
+                structureRule: 'why',
+                starterHint: 'My favourite subject is English / Mathematics / Science because...',
+                requiredKeywords: ['subject', 'because', 'english', 'chinese', 'mathematics', 'maths', 'science', 'history', 'art', 'music', 'pe'],
+                options: [
+                    {
+                        label: '科目 A：英文科（很有趣且實用）',
+                        words: ['My', 'favourite', 'subject', 'is', 'English', 'because', 'it', 'is', 'very', 'interesting.'],
+                        distractors: ['Your', 'are', 'interested']
+                    },
+                    {
+                        label: '科目 B：數學科（喜歡解決難題）',
+                        words: ['My', 'favourite', 'subject', 'is', 'Mathematics', 'because', 'I', 'enjoy', 'solving', 'problems.'],
+                        distractors: ['Your', 'enjoys', 'solve']
+                    },
+                    {
+                        label: '科目 C：常識／科學科（可以做實驗）',
+                        words: ['My', 'favourite', 'subject', 'is', 'Science', 'because', 'we', 'can', 'do', 'fun', 'experiments.'],
+                        distractors: ['Your', 'does', 'did']
+                    }
+                ],
+                explanation: '任何科目都可以！前半句 "My favourite subject is + 科目"，中間用 "because" 連接原因。'
             },
             {
                 id: 126,
@@ -894,45 +1245,54 @@
                 category: 'Q126 • Why + Simple Past 過去式',
                 questionEn: 'Why did you choose our school?',
                 questionZh: '你為什麼選擇我們學校？',
-                clue: '用 A sentence 回答：因為貴校有很多課外活動 (your school has many extra-curricular activities)',
-                answerWords: ['It', 'was', 'because', 'your', 'school', 'has', 'many', 'extra-curricular', 'activities.'],
-                distractors: ['It is', 'have', 'our'],
-                explanation: '⚠️ 筆記精華題！問題用過去式 "did you choose"，所以 A sentence 開頭要用過去式 "It was because..."，而 "our school" 要轉成 "your school"！'
+                tenseRule: 'past',
+                structureRule: 'why',
+                starterHint: 'It was because your school has... / I chose your school because...',
+                requiredKeywords: ['school', 'because', 'activities', 'teachers', 'results', 'reputation', 'environment', 'students'],
+                options: [
+                    {
+                        label: '原因 A（A句型）：課外活動多元化',
+                        words: ['It', 'was', 'because', 'your', 'school', 'has', 'many', 'extra-curricular', 'activities.'],
+                        distractors: ['It is', 'have', 'our']
+                    },
+                    {
+                        label: '原因 B（B句型）：校風純樸、師資優良',
+                        words: ['I', 'chose', 'your', 'school', 'because', 'it', 'has', 'a', 'good', 'learning', 'environment.'],
+                        distractors: ['choose', 'chooses', 'have']
+                    }
+                ],
+                explanation: '問題用過去式 "did you choose"，所以 A sentence 開頭要用過去式 "It was because..."，或 B sentence 用過去式動詞 "I chose..."！'
             },
 
             // --- Part 3: 假設題、旅遊與時事 (advanced) ---
-            {
-                id: 97,
-                mode: 'advanced',
-                category: 'Q97 • Simple Past 過去式 + Why',
-                questionEn: 'Why did you make a thumbs-up pose?',
-                questionZh: '你為什麼做出豎起大拇指的姿勢？',
-                clue: '因為我想保持積極和自信 (I wanted to stay positive and confident)',
-                answerWords: ['It', 'was', 'because', 'I', 'wanted', 'to', 'stay', 'positive', 'and', 'confident.'],
-                distractors: ['It is', 'want', 'wants'],
-                explanation: '問題有 "did"（過去式），所以用 "It was because..."，後面的動作 want 也要用過去式 "wanted"！'
-            },
-            {
-                id: 98,
-                mode: 'advanced',
-                category: 'Q98 • Present Perfect 現在完成式 (What has)',
-                questionEn: 'What has happened recently in current events that interests you?',
-                questionZh: '最近時事發生了什麼令你感興趣的事情？',
-                clue: '香港運動員在奧運會贏得了金牌 (Hong Kong athletes have won gold medals in the Olympics)',
-                answerWords: ['Hong', 'Kong', 'athletes', 'have', 'won', 'gold', 'medals', 'in', 'the', 'Olympics.'],
-                distractors: ['has', 'win', 'winning'],
-                explanation: '問題用現在完成式 "has happened"，回答時用複數主語 "Hong Kong athletes" 配 "have + Past Participle (won)"！'
-            },
             {
                 id: 101,
                 mode: 'advanced',
                 category: 'Q101 • Second Conditional 假設句 (Would)',
                 questionEn: 'If you needed to pick an animal to describe yourself, what would you choose?',
                 questionZh: '如果你需要選一種動物來形容自己，你會選什麼？',
-                clue: '一隻蜜蜂，因為我很勤力 (a bee / I am very hard-working)',
-                answerWords: ['I', 'would', 'choose', 'a', 'bee', 'because', 'I', 'am', 'very', 'hard-working.'],
-                distractors: ['will', 'chose', 'chooses'],
-                explanation: '假設性問題（what would you choose），回答時照抄助動詞 "I would + 原形動詞 choose"，再用 "because" 解釋原因！'
+                tenseRule: 'would',
+                structureRule: 'statement',
+                starterHint: 'I would choose a bee / dog / dolphin / owl because...',
+                requiredKeywords: ['would', 'choose', 'pick', 'because', 'bee', 'dog', 'cat', 'dolphin', 'owl', 'lion', 'ant', 'rabbit', 'bird'],
+                options: [
+                    {
+                        label: '動物 A：蜜蜂（勤勞努力）',
+                        words: ['I', 'would', 'choose', 'a', 'bee', 'because', 'I', 'am', 'very', 'hard-working.'],
+                        distractors: ['will', 'chose', 'chooses']
+                    },
+                    {
+                        label: '動物 B：海豚（聰明友善）',
+                        words: ['I', 'would', 'choose', 'a', 'dolphin', 'because', 'I', 'am', 'friendly', 'and', 'helpful.'],
+                        distractors: ['will', 'chose', 'is']
+                    },
+                    {
+                        label: '動物 C：貓頭鷹（冷靜愛思考）',
+                        words: ['I', 'would', 'choose', 'an', 'owl', 'because', 'I', 'like', 'reading', 'and', 'thinking.'],
+                        distractors: ['will', 'chose', 'likes']
+                    }
+                ],
+                explanation: '假設性問題（what would you choose），回答時用 "I would + 原形動詞 choose"，動物種類任你發揮，再用 "because" 說明原因！'
             },
             {
                 id: 107,
@@ -940,10 +1300,28 @@
                 category: 'Q107 • Second Conditional 假設超能力',
                 questionEn: 'If you had a superpower, what would it be and why?',
                 questionZh: '如果你有一種超能力，它會是什麼？為什麼？',
-                clue: '我想飛翔，因為我可以環遊世界 (I would like to fly / I could travel around the world)',
-                answerWords: ['I', 'would', 'like', 'to', 'fly', 'because', 'I', 'could', 'travel', 'around', 'the', 'world.'],
-                distractors: ['will', 'flew', 'can'],
-                explanation: '假設句型（If I had..., I would...）：用 "I would like to + 原形動詞" 回答，後面配合過去式情態動詞 "could travel"！'
+                tenseRule: 'would',
+                structureRule: 'why',
+                starterHint: 'I would like to fly / teleport / heal people because...',
+                requiredKeywords: ['would', 'because', 'fly', 'travel', 'help', 'time', 'invisible', 'teleport', 'heal', 'read minds', 'superpower'],
+                options: [
+                    {
+                        label: '超能力 A：飛翔（環遊世界）',
+                        words: ['I', 'would', 'like', 'to', 'fly', 'because', 'I', 'could', 'travel', 'around', 'the', 'world.'],
+                        distractors: ['will', 'flew', 'can']
+                    },
+                    {
+                        label: '超能力 B：治癒能力（幫助病人）',
+                        words: ['I', 'would', 'choose', 'the', 'power', 'to', 'heal', 'people', 'because', 'I', 'want', 'to', 'help', 'sick', 'patients.'],
+                        distractors: ['will', 'chose', 'healed']
+                    },
+                    {
+                        label: '超能力 C：時間旅行（探索歷史）',
+                        words: ['I', 'would', 'like', 'to', 'travel', 'through', 'time', 'because', 'I', 'want', 'to', 'learn', 'more', 'about', 'history.'],
+                        distractors: ['will', 'travelled', 'learnt']
+                    }
+                ],
+                explanation: '假設句型（If I had..., I would...）：用 "I would like to + 原形動詞" 或 "I would choose..." 回答，再用 "because" 解釋理由！'
             },
             {
                 id: 116,
@@ -951,43 +1329,28 @@
                 category: 'Q116 • Second Conditional 假設旅遊 (Would)',
                 questionEn: 'Which country would you visit if you had a chance?',
                 questionZh: '如果有機會，你會去哪個國家旅遊？',
-                clue: '英國 (the United Kingdom)',
-                answerWords: ['I', 'would', 'visit', 'the', 'United', 'Kingdom', 'if', 'I', 'had', 'a', 'chance.'],
-                distractors: ['will', 'visited', 'have'],
-                explanation: '假設句結構：主句用 "I would visit..."，條件子句用過去式 "if I had a chance"！'
-            },
-            {
-                id: 117,
-                mode: 'advanced',
-                category: 'Q117 • Present Perfect vs Simple Past',
-                questionEn: 'Have you ever gone overseas? Where did you go?',
-                questionZh: '你曾經出國嗎？你去了哪裡？',
-                clue: '是的，我去年去了新加坡 (Yes / went to Singapore last year)',
-                answerWords: ['Yes,', 'I', 'have,', 'and', 'I', 'went', 'to', 'Singapore', 'last', 'year.'],
-                distractors: ['No,', 'go', 'gone'],
-                explanation: '⚠️ 時態轉換經典題！第一問 "Have you ever..." 用 "Yes, I have" 回答；第二問 "Where did you go?" 有明確過去時間 (last year)，動詞必須用過去式 "went"！'
-            },
-            {
-                id: 118,
-                mode: 'advanced',
-                category: 'Q118 • Where + Why 雙重問題',
-                questionEn: 'What is your favourite country and why?',
-                questionZh: '你最喜歡的國家是哪裡？為什麼？',
-                clue: '日本，因為那裡的食物很美味 (Japan / the food there is delicious)',
-                answerWords: ['My', 'favourite', 'country', 'is', 'Japan', 'because', 'the', 'food', 'there', 'is', 'delicious.'],
-                distractors: ['Your', 'are', 'were'],
-                explanation: '前半句 "My favourite country is Japan"，用 "because" 連接原因，food 為不可數名詞配動詞 "is"。'
-            },
-            {
-                id: 121,
-                mode: 'advanced',
-                category: 'Q121 • Would like to 邀請/建議句型',
-                questionEn: 'Where would you like to bring a tourist in Hong Kong?',
-                questionZh: '你想帶遊客去香港的哪裡？',
-                clue: '太平山頂欣賞夜景 (the Peak to enjoy the night view)',
-                answerWords: ['I', 'would', 'like', 'to', 'bring', 'a', 'tourist', 'to', 'the', 'Peak', 'to', 'enjoy', 'the', 'night', 'view.'],
-                distractors: ['will', 'brought', 'enjoying'],
-                explanation: '問題用 "would you like to"，回答時完整保留 "I would like to + 原形動詞 bring"，後面用 "to enjoy" 說明目的！'
+                tenseRule: 'would',
+                structureRule: 'statement',
+                starterHint: 'I would visit the United Kingdom / Japan / Australia / France if I had a chance.',
+                requiredKeywords: ['would', 'visit', 'go to', 'travel to'],
+                options: [
+                    {
+                        label: '國家 A：英國 (the United Kingdom)',
+                        words: ['I', 'would', 'visit', 'the', 'United', 'Kingdom', 'if', 'I', 'had', 'a', 'chance.'],
+                        distractors: ['will', 'visited', 'have']
+                    },
+                    {
+                        label: '國家 B：日本（體驗文化與美食）',
+                        words: ['I', 'would', 'visit', 'Japan', 'because', 'I', 'love', 'Japanese', 'culture', 'and', 'food.'],
+                        distractors: ['will', 'visited', 'loves']
+                    },
+                    {
+                        label: '國家 C：澳洲（觀賞樹熊與袋鼠）',
+                        words: ['I', 'would', 'visit', 'Australia', 'to', 'see', 'koalas', 'and', 'kangaroos.'],
+                        distractors: ['will', 'visited', 'saw']
+                    }
+                ],
+                explanation: '假設旅遊題用 "I would visit + 國家名稱"，任何國家都可以！'
             },
             {
                 id: 122,
@@ -995,21 +1358,28 @@
                 category: 'Q122 • Simple Future 未來式 (Imagine)',
                 questionEn: 'Imagine you will go to a mystery island, what will you bring?',
                 questionZh: '想像你將會去一個神秘島，你會帶什麼？',
-                clue: '一個指南針和一些食水 (a compass and some water)',
-                answerWords: ['I', 'will', 'bring', 'a', 'compass', 'and', 'some', 'water.'],
-                distractors: ['brings', 'brought', 'waters'],
-                explanation: '問題用未來式 "what will you bring"，回答時用 "I will bring + 物品"（water 為不可數名詞不加 s）。'
-            },
-            {
-                id: 124,
-                mode: 'advanced',
-                category: 'Q124 • Simple Past 過去式 (New Year Holiday)',
-                questionEn: 'What did you do during the New Year Holiday?',
-                questionZh: '你在新年假期期間做了什麼？',
-                clue: '拜訪了我的親戚並收到了利是 (visited my relatives and got red packets)',
-                answerWords: ['I', 'visited', 'my', 'relatives', 'and', 'got', 'red', 'packets.'],
-                distractors: ['visit', 'get', 'gets'],
-                explanation: '見到過去式助動詞 "did"，句子中的兩個動作都要用過去式："visited"（規則變化 +ed）和 "got"（不規則變化）！'
+                tenseRule: 'future',
+                structureRule: 'statement',
+                starterHint: 'I will bring a compass and some water / a flashlight / a first-aid kit...',
+                requiredKeywords: ['will', 'bring', 'take'],
+                options: [
+                    {
+                        label: '物品 A：指南針和食水',
+                        words: ['I', 'will', 'bring', 'a', 'compass', 'and', 'some', 'water.'],
+                        distractors: ['brings', 'brought', 'waters']
+                    },
+                    {
+                        label: '物品 B：電筒和急救箱',
+                        words: ['I', 'will', 'bring', 'a', 'flashlight', 'and', 'a', 'first-aid', 'kit', 'to', 'stay', 'safe.'],
+                        distractors: ['brings', 'brought', 'stays']
+                    },
+                    {
+                        label: '物品 C：食物和帳篷',
+                        words: ['I', 'will', 'bring', 'some', 'food', 'and', 'a', 'tent', 'for', 'camping.'],
+                        distractors: ['brings', 'brought', 'foods']
+                    }
+                ],
+                explanation: '問題用未來式 "what will you bring"，回答時用 "I will bring + 物品"（will 後面動詞 bring 保持原形，不可數名詞 water/food 不加 s）。'
             }
         ];
 
@@ -1017,21 +1387,23 @@
         // 2. 遊戲狀態管理
         // ==========================================
         let gameState = {
-            mode: 'all',
+            mode: 'all',              // 'all' | 'personal' | 'school' | 'advanced' | 'reading'
+            inputMode: 'builder',     // 'builder' (積木組裝) | 'free' (自由輸入造句)
             questions: [],
             currentIndex: 0,
+            currentOptionIndex: 0,    // 目前選擇的範例答案索引
             score: 0,
             combo: 0,
             maxCombo: 0,
             hp: 3,
-            selectedWords: [], // 儲存物件 { id, text }
-            bankWords: [],     // 儲存物件 { id, text, used }
+            selectedWords: [],        // 積木模式已選積木 { id, text }
+            bankWords: [],            // 積木模式單字池 { id, text, used }
             mistakes: [],
             hintUsed: false
         };
 
         // ==========================================
-        // 3. 音效合成器 (Tone.js - 無需外部音檔)
+        // 3. 音效合成器 (Tone.js)
         // ==========================================
         let audioReady = false;
         let synth, polySynth;
@@ -1083,7 +1455,7 @@
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
-        function spawnParticles(x, y, color = '#10b981') {
+        function spawnParticles(x, y) {
             for (let i = 0; i < 28; i++) {
                 const angle = Math.random() * Math.PI * 2;
                 const speed = Math.random() * 6 + 2;
@@ -1104,7 +1476,7 @@
                 const p = particles[i];
                 p.x += p.vx;
                 p.y += p.vy;
-                p.vy += 0.25; // 重力
+                p.vy += 0.25;
                 p.life -= 0.025;
                 if (p.life <= 0) {
                     particles.splice(i, 1);
@@ -1122,7 +1494,7 @@
         animateParticles();
 
         // ==========================================
-        // 5. 核心遊戲邏輯
+        // 5. 核心遊戲邏輯與多元答案生成器
         // ==========================================
         function shuffleArray(arr) {
             const copy = [...arr];
@@ -1133,17 +1505,71 @@
             return copy;
         }
 
+        function openReadingDifficultyModal() {
+            document.getElementById('reading-difficulty-modal').classList.remove('hidden');
+        }
+
+        function closeReadingDifficultyModal() {
+            document.getElementById('reading-difficulty-modal').classList.add('hidden');
+        }
+
+        // 啟動短文閱讀理解模式
+        async function startReadingMode(difficulty) {
+            closeReadingDifficultyModal();
+            await initAudio();
+            playSound('click');
+
+            gameState.mode = 'reading';
+            gameState.inputMode = difficulty === 'hard' ? 'free' : 'builder';
+
+            const shuffledPassages = shuffleArray(READING_PASSAGES);
+            const generatedQuestions = [];
+
+            shuffledPassages.forEach(p => {
+                const randomQ = p.questions[Math.floor(Math.random() * p.questions.length)];
+                generatedQuestions.push({
+                    ...randomQ,
+                    passageTitle: p.title,
+                    passageText: p.passage,
+                    wordCount: p.passage.trim().split(/\s+/).length
+                });
+            });
+
+            const extraPassage = shuffledPassages[0];
+            const otherQ = extraPassage.questions.find(q => q.type !== generatedQuestions[0].type);
+            if (otherQ) {
+                generatedQuestions.push({
+                    ...otherQ,
+                    passageTitle: extraPassage.title,
+                    passageText: extraPassage.passage,
+                    wordCount: extraPassage.passage.trim().split(/\s+/).length
+                });
+            }
+
+            gameState.questions = shuffleArray(generatedQuestions);
+            gameState.currentIndex = 0;
+            gameState.score = 0;
+            gameState.combo = 0;
+            gameState.maxCombo = 0;
+            gameState.hp = 3;
+            gameState.mistakes = [];
+
+            switchToGameScreen();
+        }
+
+        // 啟動傳統面試問答模式
         async function startGame(mode) {
             await initAudio();
             playSound('click');
 
             gameState.mode = mode;
+            gameState.inputMode = 'builder';
+
             let pool = QUESTION_BANK;
             if (mode !== 'all') {
                 pool = QUESTION_BANK.filter(q => q.mode === mode);
             }
 
-            // 每次隨機抽選 10 題進行挑戰
             gameState.questions = shuffleArray(pool).slice(0, 10);
             gameState.currentIndex = 0;
             gameState.score = 0;
@@ -1152,6 +1578,10 @@
             gameState.hp = 3;
             gameState.mistakes = [];
 
+            switchToGameScreen();
+        }
+
+        function switchToGameScreen() {
             document.getElementById('screen-start').classList.add('hidden');
             document.getElementById('screen-result').classList.add('hidden');
             document.getElementById('screen-game').classList.remove('hidden');
@@ -1162,7 +1592,6 @@
         }
 
         function updateHUD() {
-            // 更新愛心
             let heartsStr = '';
             for (let i = 0; i < 3; i++) {
                 heartsStr += i < gameState.hp ? '❤️' : '🖤';
@@ -1172,20 +1601,121 @@
             document.getElementById('score-text').textContent = gameState.score;
         }
 
+        // 切換作答輸入方式（積木模式 <-> 自由輸入造句模式）
+        function toggleInputMode() {
+            playSound('click');
+            gameState.inputMode = gameState.inputMode === 'builder' ? 'free' : 'builder';
+            syncInputModeUI();
+        }
+
+        function syncInputModeUI() {
+            const q = gameState.questions[gameState.currentIndex];
+            const isFree = gameState.inputMode === 'free';
+            const easyContainer = document.getElementById('easy-builder-container');
+            const hardContainer = document.getElementById('hard-input-container');
+            const toggleBtn = document.getElementById('btn-toggle-input-mode');
+            const instructionEl = document.getElementById('builder-instruction');
+            const hintBtnText = document.getElementById('btn-hint-text');
+            const diffBadge = document.getElementById('difficulty-badge');
+
+            if (isFree) {
+                easyContainer.classList.add('hidden');
+                hardContainer.classList.remove('hidden');
+                toggleBtn.textContent = '🧱 切換回單字積木模式';
+                instructionEl.innerHTML = '<span>⌨️ 自由寫出或按住說話，說出符合題意與文法的完整句子：</span>';
+                document.getElementById('hard-starter-hint').textContent = q.starterHint || 'I think ... because ...';
+                hintBtnText.textContent = '填入句型開頭';
+                diffBadge.classList.remove('hidden');
+                diffBadge.textContent = '🔥 自由造句模式';
+            } else {
+                easyContainer.classList.remove('hidden');
+                hardContainer.classList.add('hidden');
+                toggleBtn.textContent = '⌨️ 切換至自由輸入造句';
+                instructionEl.innerHTML = '<span>✍️ 點擊下方積木組裝，或切換至「自由造句」寫出你自己的答案：</span>';
+                hintBtnText.textContent = '文法提示';
+                diffBadge.classList.add('hidden');
+                buildWordBankForCurrentOption();
+            }
+        }
+
+        // 載入當前題目（自動隨機抽取其中一個可行答案方向）
         function loadQuestion() {
             const q = gameState.questions[gameState.currentIndex];
             gameState.selectedWords = [];
             gameState.hintUsed = false;
+            // 每次載入題目隨機選一個可行答案方向，讓每次練習體驗都不同
+            gameState.currentOptionIndex = Math.floor(Math.random() * q.options.length);
 
-            // 更新關卡文字
+            const isReading = gameState.mode === 'reading';
+
+            // 控制短文卡片顯示
+            const passageCard = document.getElementById('reading-passage-card');
+            if (isReading) {
+                passageCard.classList.remove('hidden');
+                document.getElementById('passage-title').textContent = q.passageTitle;
+                document.getElementById('passage-text').textContent = q.passageText;
+                document.getElementById('passage-word-count').textContent = `${q.wordCount} words`;
+            } else {
+                passageCard.classList.add('hidden');
+            }
+
+            // 更新關卡標題與問題
             document.getElementById('stage-label').textContent = `STAGE ${gameState.currentIndex + 1} / ${gameState.questions.length}`;
             document.getElementById('category-badge').textContent = q.category;
+            document.getElementById('interviewer-role-label').textContent = isReading
+                ? `🦥 樹懶考官（${q.typeLabel}）：`
+                : '🦥 樹懶面試官發問：';
             document.getElementById('question-en').textContent = q.questionEn;
             document.getElementById('question-zh').textContent = `（${q.questionZh}）`;
-            document.getElementById('context-clue').textContent = q.clue;
+            document.getElementById('hard-answer-input').value = '';
 
-            // 準備單字積木池 (正確單字 + 干擾單字)
-            const combined = [...q.answerWords, ...q.distractors];
+            renderIdeaPills();
+            syncInputModeUI();
+        }
+
+        // 渲染多個可行答案方向按鈕，學生可按自己喜好選擇
+        function renderIdeaPills() {
+            const q = gameState.questions[gameState.currentIndex];
+            const container = document.getElementById('idea-pills');
+            container.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const isSelected = idx === gameState.currentOptionIndex;
+                const btn = document.createElement('button');
+                btn.className = isSelected
+                    ? 'bg-sky-600 text-white font-black px-3 py-1 rounded-xl text-xs shadow-sm border border-sky-800 transition'
+                    : 'bg-white hover:bg-sky-50 text-slate-700 font-bold px-3 py-1 rounded-xl text-xs border border-slate-300 transition';
+                btn.textContent = opt.label;
+                btn.onclick = () => selectAnswerOption(idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectAnswerOption(idx) {
+            playSound('click');
+            gameState.currentOptionIndex = idx;
+            gameState.selectedWords = [];
+            renderIdeaPills();
+            if (gameState.inputMode === 'builder') {
+                buildWordBankForCurrentOption();
+            } else {
+                const q = gameState.questions[gameState.currentIndex];
+                const chosenWords = q.options[idx].words;
+                // 提示前三個字作參考
+                document.getElementById('hard-starter-hint').textContent = chosenWords.slice(0, 4).join(' ') + ' ...';
+            }
+        }
+
+        function cycleAnswerIdea() {
+            const q = gameState.questions[gameState.currentIndex];
+            const nextIdx = (gameState.currentOptionIndex + 1) % q.options.length;
+            selectAnswerOption(nextIdx);
+        }
+
+        function buildWordBankForCurrentOption() {
+            const q = gameState.questions[gameState.currentIndex];
+            const currentOpt = q.options[gameState.currentOptionIndex];
+            const combined = [...currentOpt.words, ...currentOpt.distractors];
             const shuffled = shuffleArray(combined);
 
             gameState.bankWords = shuffled.map((word, idx) => ({
@@ -1201,10 +1731,9 @@
             const slotsContainer = document.getElementById('answer-slots');
             const bankContainer = document.getElementById('word-bank');
 
-            // 1. 渲染已選單字槽
             slotsContainer.innerHTML = '';
             if (gameState.selectedWords.length === 0) {
-                slotsContainer.innerHTML = `<span class="text-sky-400 font-bold text-sm mx-auto">點擊下方積木開始造句...</span>`;
+                slotsContainer.innerHTML = `<span class="text-sky-400 font-bold text-sm mx-auto">點擊下方積木開始造句（不同正確語序也會被智慧引擎認可！）...</span>`;
             } else {
                 gameState.selectedWords.forEach((item, index) => {
                     const btn = document.createElement('button');
@@ -1215,7 +1744,6 @@
                 });
             }
 
-            // 2. 渲染底部單字池
             bankContainer.innerHTML = '';
             gameState.bankWords.forEach((item) => {
                 const btn = document.createElement('button');
@@ -1251,34 +1779,47 @@
 
         function clearAnswer() {
             playSound('remove');
+            if (gameState.inputMode === 'free') {
+                document.getElementById('hard-answer-input').value = '';
+                return;
+            }
             gameState.selectedWords = [];
             gameState.bankWords.forEach(w => w.used = false);
             renderBoard();
         }
 
-        // 提示功能：自動填入下一個正確的單字
+        // 提示功能
         function useHint() {
             const q = gameState.questions[gameState.currentIndex];
-            // 找出目前已經排對到第幾個字
+            const currentOpt = q.options[gameState.currentOptionIndex];
+
+            if (gameState.inputMode === 'free') {
+                playSound('hint');
+                const inputEl = document.getElementById('hard-answer-input');
+                const cleanStarter = currentOpt.words.slice(0, 4).join(' ') + ' ';
+                inputEl.value = cleanStarter;
+                inputEl.focus();
+                gameState.hintUsed = true;
+                return;
+            }
+
             let correctPrefixLen = 0;
             for (let i = 0; i < gameState.selectedWords.length; i++) {
-                if (gameState.selectedWords[i].text === q.answerWords[i]) {
+                if (gameState.selectedWords[i].text === currentOpt.words[i]) {
                     correctPrefixLen++;
                 } else {
                     break;
                 }
             }
 
-            // 如果前面有排錯的字，先清除錯誤部分
             while (gameState.selectedWords.length > correctPrefixLen) {
                 const removed = gameState.selectedWords.pop();
                 const bankItem = gameState.bankWords.find(w => w.id === removed.id);
                 if (bankItem) bankItem.used = false;
             }
 
-            // 如果還沒排完，自動填入下一個正確單字
-            if (correctPrefixLen < q.answerWords.length) {
-                const nextWordText = q.answerWords[correctPrefixLen];
+            if (correctPrefixLen < currentOpt.words.length) {
+                const nextWordText = currentOpt.words[correctPrefixLen];
                 const candidate = gameState.bankWords.find(w => !w.used && w.text === nextWordText);
                 if (candidate) {
                     playSound('hint');
@@ -1287,6 +1828,19 @@
                     gameState.hintUsed = true;
                     renderBoard();
                 }
+            }
+        }
+
+        // 語音朗讀短文
+        function speakPassage() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const q = gameState.questions[gameState.currentIndex];
+                if (!q.passageText) return;
+                const utterance = new SpeechSynthesisUtterance(q.passageText);
+                utterance.lang = 'en-GB';
+                utterance.rate = 0.88;
+                window.speechSynthesis.speak(utterance);
             }
         }
 
@@ -1302,28 +1856,179 @@
             }
         }
 
-        // 檢查答案
-        function checkAnswer() {
-            if (gameState.selectedWords.length === 0) {
-                // 輕微晃動提示框
-                const slots = document.getElementById('answer-slots');
-                slots.classList.add('animate-hit');
-                setTimeout(() => slots.classList.remove('animate-hit'), 400);
-                return;
+        // ==========================================
+        // 6. 離線智慧文法／語法／時態判定引擎 (無需 API)
+        // ==========================================
+        function evaluateGrammarAndTenses(userSentence, q) {
+            const trimmed = userSentence.trim();
+            const cleanLower = trimmed.toLowerCase().replace(/[.,!?'"-]/g, ' ').replace(/\s+/g, ' ').trim();
+            const tokens = cleanLower.split(' ').filter(Boolean);
+
+            // 規則 0：先檢查是否完全匹配題庫中的任一可行範例（包含積木倒裝或同義變化）
+            const normalizeExact = (str) => str.toLowerCase().replace(/\s+/g, ' ').trim();
+            const isExactMatchAnyOption = q.options.some(opt => normalizeExact(opt.words.join(' ')) === normalizeExact(trimmed));
+            if (isExactMatchAnyOption) {
+                return {
+                    pass: true,
+                    diagnosis: '✨ 完美匹配標準句型！首字母大寫、句末標點、句子結構與時態完全正確！'
+                };
             }
 
-            const q = gameState.questions[gameState.currentIndex];
-            const userSentence = gameState.selectedWords.map(w => w.text).join(' ');
-            const correctSentence = q.answerWords.join(' ');
+            // 規則 1：基本完整句子書寫規範（首字母大寫、句末標點、至少 4 個字）
+            if (tokens.length < 4) {
+                return {
+                    pass: false,
+                    diagnosis: '❌ 句子太短了！升中面試必須使用「完整句子 (Complete Sentence)」作答，不能只寫單字或短語。'
+                };
+            }
+            if (!/^[A-Z]/.test(trimmed)) {
+                return {
+                    pass: false,
+                    diagnosis: '❌ 英文完整句子規範：句首第一個字母必須大寫（例如 I, My, Yes, It, According）。'
+                };
+            }
+            if (!/[.!?]$/.test(trimmed)) {
+                return {
+                    pass: false,
+                    diagnosis: '❌ 英文完整句子規範：句末必須加上句號 (.) 或感嘆號 (!)。'
+                };
+            }
 
-            const isCorrect = userSentence === correctSentence;
+            // 規則 2：常見主謂一致與明顯文法錯誤偵測
+            const commonGrammarErrors = [
+                { regex: /\bi is\b|\bi are\b|\bi has\b|\bi lives\b|\bi likes\b|\bi plays\b|\bi goes\b|\bi wants\b|\bi prefers\b/, msg: '主語是 "I" 時，動詞不能加 s，be 動詞必須用 "am"（或過去式 "was"），have 不能用 "has"！' },
+                { regex: /\b(he|she|it|my mother|my father|my school|the mobile book van)\s+(are|were|have|carry|build|earn|jog|keep|make|help|like|want|prefer|live|come)\b/, msg: '第三人稱單數主語（He / She / It / 單數名詞）在現在式中，動詞必須加 -s/-es（例如 carries, has, makes, keeps）！' },
+                { regex: /\b(they|we|you|pupils|students|citizens|teachers)\s+(is|was|has|carries|earns|jogs|likes|wants|prefers|lives)\b/, msg: '複數主語（They / We / Pupils / Citizens）配對動詞時，動詞不能加 s，be 動詞要用 "are / were"！' },
+                { regex: /\b(will|would|can|could|should|must|do not|does not|did not|cannot)\s+(went|came|visited|built|carried|earned|jogged|chose|flew|brought|likes|liked|plays|played|studies|studied|goes|going|having|playing|bringing)\b/, msg: '情態動詞（will / would / can / should）或助動詞（do not / did not）後面，動詞必須保持「原形 (Base Form)」！' },
+                { regex: /\b(like|enjoy|prefer)\s+(play|read|swim|run|watch|have|bring|recycle|talk)\b/, msg: '在 like / enjoy / prefer 後面連接動作時，動詞通常要加上 -ing 變成動名詞（例如 playing, reading, bringing）！' }
+            ];
+
+            for (const err of commonGrammarErrors) {
+                if (err.regex.test(cleanLower)) {
+                    return {
+                        pass: false,
+                        diagnosis: `❌ 文法小陷阱：${err.msg}`
+                    };
+                }
+            }
+
+            // 規則 3：時態一致性檢查 (Tenses Check)
+            if (q.tenseRule === 'past') {
+                // 過去式題目必須包含常見過去式動詞或 -ed 動詞，且不能誤用 It is because
+                if (/\bit is because\b/.test(cleanLower)) {
+                    return {
+                        pass: false,
+                        diagnosis: '❌ 時態錯誤：題目出現過去式助動詞 "did"，開頭必須用過去式 "It was because..."，不能用 "It is because..."！'
+                    };
+                }
+                const hasPastVerb = /\b(was|were|went|came|visited|got|built|chose|had|did|played|watched|studied|read|walked|took|saw|made|went)\b/.test(cleanLower) || /\b[a-z]{3,}ed\b/.test(cleanLower);
+                if (!hasPastVerb) {
+                    return {
+                        pass: false,
+                        diagnosis: '❌ 時態錯誤：問題用過去式（did），你的回答中缺少過去式動詞（例如 came, went, built, visited, chose, was）！'
+                    };
+                }
+            } else if (q.tenseRule === 'would' || q.tenseRule === 'would_like') {
+                if (!/\bwould\b/.test(cleanLower)) {
+                    return {
+                        pass: false,
+                        diagnosis: '❌ 句型與時態提示：問題使用假設語氣 "would"，回答時請使用 "I would..." 或 "I would like to..."！'
+                    };
+                }
+            } else if (q.tenseRule === 'future') {
+                if (!/\b(will|going to)\b/.test(cleanLower)) {
+                    return {
+                        pass: false,
+                        diagnosis: '❌ 時態錯誤：問題問將來發生的事（will），回答時請使用未來式 "I will + 原形動詞"！'
+                    };
+                }
+            } else if (q.tenseRule === 'modal_can') {
+                if (!/\bcan\b/.test(cleanLower)) {
+                    return {
+                        pass: false,
+                        diagnosis: '❌ 句型提示：問題用情態動詞 "can" 發問，回答時請保留 "can + 原形動詞"！'
+                    };
+                }
+            } else if (q.tenseRule === 'present_3rd') {
+                if (!/\b(carries|has|is|takes|holds|visits)\b/.test(cleanLower)) {
+                    return {
+                        pass: false,
+                        diagnosis: '❌ 現在式第三人稱單數：主語是單數（the Mobile Book Van / It），動詞要記得加 s/es（例如 carries）！'
+                    };
+                }
+            }
+
+            // 規則 4：疑問詞與句子結構檢查 (Structure Check)
+            if (q.structureRule === 'yesno' || q.structureRule === 'yesno_opinion') {
+                if (!/^(yes|no)\b/.test(cleanLower)) {
+                    return {
+                        pass: false,
+                        diagnosis: '❌ 是非題結構：Yes/No Question 必須先以 "Yes," 或 "No," 開頭，再接完整句子！'
+                    };
+                }
+            }
+
+            if (q.structureRule === 'why' || q.structureRule === 'why_opinion' || q.structureRule === 'opinion' || q.structureRule === 'yesno_opinion') {
+                const hasReasonConnector = /\b(because|since|as|for instance|for example|so|therefore|to)\b/.test(cleanLower);
+                if (!hasReasonConnector) {
+                    return {
+                        pass: false,
+                        diagnosis: '❌ 句子結構未完整：回答 Why 或意見題時，記得使用原因連接詞（如 because / since / For instance）解釋理由！'
+                    };
+                }
+            }
+
+            // 規則 5：語義相關性檢查（確認學生有回應題目主題，而非亂打無關句子）
+            const hasRelevantTopic = (q.requiredKeywords || []).some(kw => cleanLower.includes(kw.toLowerCase()));
+            // 亦允許學生在自由造句中使用合理動詞與主題詞
+            const hasBasicEnglishStructure = /\b(i|my|we|it|they|he|she|according|yes|no|the|a|an)\b/.test(cleanLower) && tokens.length >= 5;
+
+            if (!hasRelevantTopic && !hasBasicEnglishStructure) {
+                return {
+                    pass: false,
+                    diagnosis: '❌ 內容似乎偏離了題目重點，請緊扣問題中的主題（例如時間、地點、科目或意見理由）作答！'
+                };
+            }
+
+            return {
+                pass: true,
+                diagnosis: '🌟 太棒了！系統判定你的句子完全符合「完整句子規範」、「疑問詞結構」及「Tenses 時態一致」要求！自由發揮也能拿滿分！'
+            };
+        }
+
+        // 檢查答案
+        function checkAnswer() {
+            const q = gameState.questions[gameState.currentIndex];
+            const isFree = gameState.inputMode === 'free';
+
+            let userSentence = '';
+            if (isFree) {
+                const inputEl = document.getElementById('hard-answer-input');
+                userSentence = inputEl.value.trim();
+                if (!userSentence) {
+                    inputEl.classList.add('animate-hit');
+                    setTimeout(() => inputEl.classList.remove('animate-hit'), 400);
+                    return;
+                }
+            } else {
+                if (gameState.selectedWords.length === 0) {
+                    const slots = document.getElementById('answer-slots');
+                    slots.classList.add('animate-hit');
+                    setTimeout(() => slots.classList.remove('animate-hit'), 400);
+                    return;
+                }
+                userSentence = gameState.selectedWords.map(w => w.text).join(' ');
+            }
+
+            // 呼叫離線智慧文法／語法／時態引擎進行判定
+            const evalResult = evaluateGrammarAndTenses(userSentence, q);
+            const isCorrect = evalResult.pass;
 
             const ninjaEl = document.getElementById('ninja-avatar');
             const slothEl = document.getElementById('sloth-avatar');
 
             if (isCorrect) {
                 playSound('win');
-                // 忍者攻擊動畫，樹懶受擊
                 ninjaEl.classList.add('animate-attack');
                 setTimeout(() => {
                     slothEl.classList.add('animate-hit');
@@ -1336,17 +2041,16 @@
                     slothEl.classList.remove('animate-hit');
                 }, 600);
 
-                // 計算分數
                 gameState.combo++;
                 if (gameState.combo > gameState.maxCombo) gameState.maxCombo = gameState.combo;
-                const points = (gameState.hintUsed ? 50 : 100) + (gameState.combo * 10);
+                const basePoints = isFree ? (gameState.hintUsed ? 100 : 150) : (gameState.hintUsed ? 50 : 100);
+                const points = basePoints + (gameState.combo * 10);
                 gameState.score += points;
                 updateHUD();
 
-                showFeedback(true, correctSentence, q.explanation);
+                showFeedback(true, userSentence, q, evalResult.diagnosis);
             } else {
                 playSound('lose');
-                // 樹懶反擊，忍者受擊
                 ninjaEl.classList.add('animate-hit');
                 setTimeout(() => ninjaEl.classList.remove('animate-hit'), 500);
 
@@ -1354,19 +2058,18 @@
                 gameState.hp--;
                 updateHUD();
 
-                // 記錄錯題
                 gameState.mistakes.push({
                     question: q.questionEn,
                     userAns: userSentence,
-                    correctAns: correctSentence,
+                    correctAns: q.options[gameState.currentOptionIndex].words.join(' '),
                     explanation: q.explanation
                 });
 
-                showFeedback(false, correctSentence, q.explanation);
+                showFeedback(false, userSentence, q, evalResult.diagnosis);
             }
         }
 
-        function showFeedback(isCorrect, correctSentence, explanation) {
+        function showFeedback(isCorrect, userSentence, q, diagnosisText) {
             const modal = document.getElementById('feedback-modal');
             const icon = document.getElementById('fb-icon');
             const title = document.getElementById('fb-title');
@@ -1376,16 +2079,26 @@
                 icon.textContent = '⚔️';
                 title.textContent = '漂亮！完美一擊！';
                 title.className = 'text-2xl font-black text-emerald-600';
-                subtitle.textContent = '你的疑問詞與時態結構完全正確！';
+                subtitle.textContent = '離線文法引擎判定：結構、語法與 Tenses 完全正確！';
             } else {
                 icon.textContent = '💥';
                 title.textContent = '哎呀！被樹懶擋住了！';
                 title.className = 'text-2xl font-black text-rose-600';
-                subtitle.textContent = '快看看下面的忍者解析，檢查時態或語序！';
+                subtitle.textContent = '請查看下面的文法診斷與多種參考範例！';
             }
 
-            document.getElementById('fb-correct-ans').textContent = correctSentence;
-            document.getElementById('fb-explanation').textContent = explanation;
+            document.getElementById('fb-user-ans').textContent = userSentence;
+
+            // 列出所有可行的參考範例供學生對照學習
+            const examplesList = document.getElementById('fb-other-examples');
+            examplesList.innerHTML = q.options.map(opt => `
+                <li><span class="text-sky-700">[${opt.label}]</span> ${opt.words.join(' ')}</li>
+            `).join('');
+
+            document.getElementById('fb-explanation').innerHTML = `
+                <div class="font-bold text-slate-900 mb-1">${diagnosisText}</div>
+                <div class="text-slate-600">📖 <b>文法重點：</b>${q.explanation}</div>
+            `;
 
             modal.classList.remove('hidden');
         }
@@ -1393,7 +2106,6 @@
         function nextQuestion() {
             document.getElementById('feedback-modal').classList.add('hidden');
 
-            // 檢查是否血量歸零或已完成所有題目
             if (gameState.hp <= 0 || gameState.currentIndex + 1 >= gameState.questions.length) {
                 endGame();
             } else {
@@ -1411,13 +2123,12 @@
             document.getElementById('result-emoji').textContent = isVictory ? '🏆' : '💪';
             document.getElementById('result-title').textContent = isVictory ? '大獲全勝！忍者大師！' : '修行未完，再接再厲！';
             document.getElementById('result-subtitle').textContent = isVictory
-                ? '你成功用正確的 Sentence Structure 擊敗了樹懶魔王！'
-                : '記住秘笈口訣：「睇疑問詞、睇 Tenses」，再挑戰一次吧！';
+                ? '你已經掌握靈活運用英文 Sentence Structure 與 Tenses 的秘訣！'
+                : '記住秘笈口訣：「睇疑問詞、睇 Tenses、首字大寫加句號」，再挑戰一次吧！';
 
             document.getElementById('final-score').textContent = gameState.score;
             document.getElementById('final-combo').textContent = `${gameState.maxCombo}x`;
 
-            // 顯示錯題回顧
             const reviewSection = document.getElementById('review-section');
             const reviewList = document.getElementById('review-list');
             if (gameState.mistakes.length > 0) {
@@ -1426,7 +2137,7 @@
                     <li class="bg-white p-2.5 rounded-xl border border-rose-200">
                         <div class="font-bold text-slate-800">Q: ${m.question}</div>
                         <div class="text-rose-500 line-through">你的回答: ${m.userAns}</div>
-                        <div class="text-emerald-600 font-bold">正確答案: ${m.correctAns}</div>
+                        <div class="text-emerald-600 font-bold">參考範例: ${m.correctAns}</div>
                     </li>
                 `).join('');
             } else {
@@ -1435,6 +2146,7 @@
         }
 
         function backToMenu() {
+            window.speechSynthesis && window.speechSynthesis.cancel();
             document.getElementById('screen-result').classList.add('hidden');
             document.getElementById('screen-game').classList.add('hidden');
             document.getElementById('hud-panel').classList.add('hidden');
@@ -1442,7 +2154,11 @@
         }
 
         function restartCurrentMode() {
-            startGame(gameState.mode);
+            if (gameState.mode === 'reading') {
+                startReadingMode(gameState.inputMode === 'free' ? 'hard' : 'easy');
+            } else {
+                startGame(gameState.mode);
+            }
         }
 
         function toggleCheatSheet() {
@@ -1451,7 +2167,7 @@
         }
 
         // ==========================================
-        // 6. 「按住說話」語音辨識攻擊系統 (Web Speech API)
+        // 7. 「按住說話」語音辨識攻擊系統 (Web Speech API)
         // ==========================================
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         let recognition = null;
@@ -1475,7 +2191,7 @@
             }
 
             recognition = new SpeechRecognition();
-            recognition.lang = 'en-GB'; // 配合香港升中面試英式發音
+            recognition.lang = 'en-GB';
             recognition.interimResults = true;
             recognition.continuous = false;
 
@@ -1536,7 +2252,6 @@
                 micText.textContent = '按住說話攻擊';
             }
 
-            // 開始錄音 (支援滑鼠與觸控)
             const startRecording = async (e) => {
                 if (e.cancelable) e.preventDefault();
                 if (isRecording) return;
@@ -1549,7 +2264,6 @@
                 }
             };
 
-            // 放開結束錄音並發起攻擊
             const stopRecording = (e) => {
                 if (e && e.cancelable) e.preventDefault();
                 if (!isRecording) return;
@@ -1569,54 +2283,28 @@
             holdBtn.addEventListener('touchcancel', stopRecording, { passive: false });
         }
 
-        // 將語音識別結果匹配積木並自動發起攻擊
+        // 處理語音辨識結果：自動切換為自由造句並交由離線文法引擎判定（讓學生說話時也能自由換詞！）
         function processSpokenAttack(spokenText) {
             const statusBar = document.getElementById('voice-status-bar');
             const previewText = document.getElementById('voice-transcript-preview');
-            const q = gameState.questions[gameState.currentIndex];
 
-            // 標準化字串（移除標點符號、轉小寫、處理常見數字同音字）
-            const normalize = (str) => str
-                .toLowerCase()
-                .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?']/g, '')
-                .replace(/\b12\b/g, 'twelve')
-                .replace(/\b10\b/g, 'ten')
-                .replace(/\s+/g, ' ')
-                .trim();
-
-            const cleanSpoken = normalize(spokenText);
-            const cleanTarget = normalize(q.answerWords.join(' '));
-
-            clearAnswer();
-
-            // 如果語音內容與標準答案一致，自動依序選取所有正確積木
-            if (cleanSpoken === cleanTarget) {
-                q.answerWords.forEach(targetWord => {
-                    const candidate = gameState.bankWords.find(w => !w.used && w.text === targetWord);
-                    if (candidate) {
-                        candidate.used = true;
-                        gameState.selectedWords.push({ id: candidate.id, text: candidate.text });
-                    }
-                });
-            } else {
-                // 若有出入，則根據學生說出的單字從積木池中依序抽取對應積木，讓學生清楚看到哪裡說錯
-                const spokenTokens = cleanSpoken.split(' ');
-                spokenTokens.forEach(token => {
-                    const candidate = gameState.bankWords.find(w => !w.used && normalize(w.text) === token);
-                    if (candidate) {
-                        candidate.used = true;
-                        gameState.selectedWords.push({ id: candidate.id, text: candidate.text });
-                    }
-                });
-
-                // 若一個積木都沒匹配到，直接將語音文字作為單字塊放入以觸發答錯解析
-                if (gameState.selectedWords.length === 0) {
-                    gameState.selectedWords.push({ id: -1, text: spokenText });
-                }
+            // 自動補充句首大寫與句號，並處理 Yes/No 後的逗號
+            let formatted = spokenText.trim();
+            formatted = formatted.replace(/^(yes|no)\s+/i, (match, p1) => p1.charAt(0).toUpperCase() + p1.slice(1).toLowerCase() + ', ');
+            formatted = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+            if (!/[.!?]$/.test(formatted)) {
+                formatted += '.';
             }
 
-            renderBoard();
-            previewText.textContent = `⚔️ 語音詠唱：「${spokenText}」— 發動攻擊！`;
+            // 切換至自由造句輸入框顯示語音辨識文字並進行智慧文法檢查
+            if (gameState.inputMode !== 'free') {
+                gameState.inputMode = 'free';
+                syncInputModeUI();
+            }
+
+            document.getElementById('hard-answer-input').value = formatted;
+            previewText.textContent = `⚔️ 語音詠唱：「${formatted}」— 正在進行文法與時態判定！`;
+
             setTimeout(() => {
                 statusBar.classList.add('hidden');
                 checkAnswer();
